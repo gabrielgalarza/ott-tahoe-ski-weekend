@@ -1,0 +1,2709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FFD60A" />
+<title>OTT Tahoe Ski WKND · Feb 18-21, 2027 · Powered by Red Bull</title>
+<meta name="description" content="Over The Top brings global sounds to the mountain. February 18-21, 2027 at the Margaritaville Resort Lake Tahoe. Wellness, après-ski, nightlife and a festival-style DJ lineup. Come solo, leave with a whole new crew. 21+." />
+
+<meta property="og:title" content="OTT Tahoe Ski WKND · Feb 18-21, 2027" />
+<meta property="og:description" content="Global sounds on the mountain. Wellness, après-ski, nightlife and a festival-style DJ lineup. Come solo, leave with a whole new crew." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://gabrielgalarza.github.io/ott-tahoe-ski-weekend/images/flyer.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ============ TOKENS ============ */
+:root {
+  --yellow: #FFD60A;
+  --yellow-deep: #F5C400;
+  --black: #0A0A0A;
+  --ink: #111111;
+  --ink-2: #1a1a1a;
+  --gray-100: #F5F4EE;
+  --gray-200: #E8E6DD;
+  --gray-500: #6B6B66;
+  --white: #FFFFFF;
+
+  --radius: 18px;
+  --radius-lg: 28px;
+
+  --container: 1240px;
+  --container-narrow: 820px;
+
+  --shadow-sm: 0 4px 14px rgba(0,0,0,.08);
+  --shadow-md: 0 14px 40px rgba(0,0,0,.18);
+
+  --display: "Archivo Black", "Barlow Condensed", system-ui, -apple-system, sans-serif;
+  --body: "Barlow Condensed", "Archivo Narrow", system-ui, -apple-system, sans-serif;
+  /* Bullets in Inter read as browser default next to Archivo Black. Barlow
+     Condensed is narrow enough to look deliberate against a heavy grotesk
+     and still set a full sentence without crowding. */
+  --list: "Barlow Condensed", "Archivo Narrow", system-ui, sans-serif;
+  --blue: #1d6fe0;
+  --blue-deep: #0b3f8c;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--body);
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; }
+
+/* ============ LAYOUT HELPERS ============ */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.container--narrow { max-width: var(--container-narrow); }
+.text-center { text-align: center; }
+
+.kicker {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--yellow);
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+}
+.kicker--yellow { background: var(--yellow); color: var(--black); }
+
+.h2 {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(28px, 4.5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0 0 28px;
+  text-transform: uppercase;
+}
+.h2--light { color: var(--white); }
+
+.lede {
+  font-size: clamp(16px, 1.6vw, 19px);
+  color: var(--ink-2);
+  max-width: 640px;
+  margin: 0 auto 32px;
+}
+
+/* ============ NAV ============ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 24px;
+  background: rgba(10,10,10,.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--white);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-family: var(--display);
+  letter-spacing: 0.04em;
+}
+.brand-mark {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+.brand-divider {
+  width: 1px; height: 18px;
+  background: rgba(255,255,255,.25);
+}
+.brand-event {
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.nav__links {
+  display: none;
+  gap: 22px;
+  margin-left: auto;
+}
+.nav__links a {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255,255,255,.8);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav__links a:hover { color: var(--yellow); }
+.nav .btn { margin-left: auto; }
+@media (min-width: 880px) {
+  .nav__links { display: flex; }
+  .nav .btn { margin-left: 0; }
+}
+/* Mobile: drop sticky + z-index so the parent Webflow hamburger dropdown
+   can render over our nav without a stacking-context fight. */
+@media (max-width: 879px) {
+  .nav { position: static; z-index: auto; }
+}
+
+/* ============ BUTTONS ============ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn--small { padding: 9px 14px; font-size: 12px; }
+.btn--lg { padding: 16px 26px; font-size: 14px; }
+.btn--yellow { background: var(--yellow); color: var(--black); }
+.btn--yellow:hover { background: var(--yellow-deep); }
+.btn--black { background: var(--black); color: var(--white); }
+.btn--black:hover { background: var(--ink-2); }
+.btn--ghost { background: transparent; color: var(--white); border-color: rgba(255,255,255,.6); }
+.btn--ghost:hover { background: rgba(255,255,255,.1); }
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: var(--white);
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(255,214,10,.18), transparent 55%),
+    linear-gradient(180deg, rgba(0,0,0,.2) 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.85) 100%);
+}
+.hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+}
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  padding: 9px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  margin-bottom: 24px;
+}
+.hero__eyebrow .dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--yellow);
+  box-shadow: 0 0 0 4px rgba(255,214,10,.25);
+}
+.hero__title {
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
+  /* Sized so the longest title line stays on one line at every width.
+     Archivo Black renders the longest line, "SKI WKND", at about 5.7x the
+     font size, so 13vw keeps it whole from 320px up and still fits the
+     1240px container at the 150px max. A fixed 56px min (the original)
+     wrapped it on every phone. Re-measure if the title gets longer. */
+  font-size: clamp(32px, 13vw, 150px);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  margin: 0 0 28px;
+}
+.hero__title .line { display: block; }
+.hero__title .line--yellow { color: var(--yellow); }
+.hero__title .line--small {
+  font-size: clamp(16px, 1.6vw, 22px);
+  letter-spacing: 0.34em;
+  font-weight: 900;
+  margin-top: 14px;
+  color: rgba(255,255,255,.85);
+}
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 48px;
+}
+.hero__ctas .btn--lg { min-width: 260px; }
+.hero__partners {
+  border-top: 1px solid rgba(255,255,255,.15);
+  padding-top: 22px;
+}
+.hero__partners-label {
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+  display: block;
+  margin-bottom: 12px;
+}
+.hero__scroll {
+  position: absolute;
+  z-index: 2;
+  bottom: 22px;
+  right: 24px;
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(255,255,255,.7);
+  text-transform: uppercase;
+}
+
+/* ============ BANDS ============ */
+.band {
+  padding: 96px 0;
+  background: var(--white);
+}
+.band--yellow { background: var(--yellow); }
+.band--cream { background: var(--gray-100); }
+.band--dark { background: var(--black); color: var(--white); }
+.band--dark .h2 { color: var(--white); }
+
+@media (max-width: 720px) {
+  /* 72px top and bottom put 144px of dead space between every pair of
+     sections on a phone, which is most of a screen spent on nothing. */
+  .band { padding: 52px 0; }
+}
+@media (max-width: 420px) {
+  .band { padding: 44px 0; }
+}
+
+/* ============ VISION ============ */
+.vision__grid {
+  display: grid;
+  gap: 48px;
+}
+.vision__copy p { font-size: clamp(15px, 1.4vw, 17px); margin: 0 0 14px; color: var(--ink-2); }
+.vision__copy strong { background: rgba(0,0,0,.08); padding: 1px 6px; border-radius: 4px; }
+.vision__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.stat {
+  background: var(--black);
+  color: var(--white);
+  padding: 22px 20px;
+  border-radius: var(--radius);
+}
+.stat__num {
+  font-family: var(--display);
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1;
+  color: var(--yellow);
+  margin-bottom: 6px;
+}
+.stat__label {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.7);
+}
+@media (min-width: 900px) {
+  .vision__grid { grid-template-columns: 1.3fr 1fr; align-items: start; gap: 72px; }
+  .vision__stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============ VENUE / SITE MAP ============ */
+
+.venue-cta {
+  text-align: center;
+  margin-top: 28px;
+}
+
+.schedule {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.schedule li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  gap: 16px;
+}
+.schedule li:last-child { border-bottom: none; }
+.schedule__time {
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--yellow);
+  text-transform: uppercase;
+}
+.schedule__title {
+  font-family: var(--display);
+  font-size: clamp(18px, 2vw, 24px);
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  display: block;
+}
+.schedule__sub {
+  display: block;
+  font-size: 14px;
+  color: rgba(255,255,255,.65);
+  margin-top: 4px;
+  grid-column: 2;
+}
+@media (min-width: 720px) {
+  .schedule li { grid-template-columns: 160px 1fr; }
+}
+
+/* ============ PROGRAMMING GRID ============ */
+
+.card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  transition: transform .25s ease, box-shadow .25s ease;
+  cursor: pointer;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.card__img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+/* Portrait shots: anchor crop to top so the subject's face is visible */
+.card__img[src*="dj-sets"],
+.card__img[src*="singalong"] { object-position: center top; }
+.card__body {
+  position: relative;
+  padding: 22px 22px 24px;
+}
+.card__title {
+  font-family: var(--display);
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.05;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+.card__sub {
+  font-size: 14px;
+  color: var(--gray-500);
+  margin: 0;
+}
+.card__expand {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s ease, margin .35s ease;
+}
+.card__expand p {
+  margin: 16px 0 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.card.is-open .card__expand { max-height: 320px; }
+.card__toggle {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--yellow);
+  border: none;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .25s ease, background .25s ease;
+}
+.card.is-open .card__toggle { transform: rotate(45deg); background: var(--yellow); color: var(--black); }
+/* Mobile: swipeable horizontal carousel instead of a long vertical stack */
+
+/* ============ RAIL (contained scroll carousel with arrows) ============ */
+.rail {
+  position: relative;
+  margin-top: 12px;
+}
+.rail__viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent);
+  padding: 8px 0 16px;
+}
+.rail__viewport::-webkit-scrollbar { display: none; }
+.rail__track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+}
+.rail__track > .card--rail {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  align-self: flex-start;
+}
+@media (max-width: 720px) {
+  .rail__track > .card--rail { flex: 0 0 260px; }
+}
+
+.rail__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--yellow);
+  border: none;
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(0,0,0,.25);
+  transition: transform .15s ease, background .15s ease, opacity .2s ease;
+  padding: 0;
+}
+.rail__nav:hover { transform: translateY(-50%) scale(1.08); background: var(--ink-2); }
+.rail__nav--prev { left: -22px; }
+.rail__nav--next { right: -22px; }
+.band--dark .rail__nav { background: var(--yellow); color: var(--black); }
+.band--dark .rail__nav:hover { background: var(--yellow-deep); }
+@media (max-width: 880px) {
+  .rail__nav--prev { left: -10px; }
+  .rail__nav--next { right: -10px; }
+}
+@media (max-width: 720px) {
+  /* Arrows stay on phones. Nothing else says the rail scrolls, and a tile
+     that is cut off at the edge reads as a layout bug rather than an
+     invitation. Pulled inside the viewport since there is no gutter. */
+  .rail__nav { width: 40px; height: 40px; font-size: 20px; }
+  .rail__nav--prev { left: 6px; }
+  .rail__nav--next { right: 6px; }
+}
+
+/* ============ CARD VARIANTS ============ */
+
+/* Dark band card variant (VIP section) */
+.card--dark {
+  background: var(--ink-2);
+  border-color: rgba(255,255,255,.08);
+  color: var(--white);
+}
+.card--dark .card__title { color: var(--white); }
+.card--dark .card__sub { color: rgba(255,255,255,.7); }
+.card--dark .card__attr { color: rgba(255,255,255,.55); }
+.card--dark .card__expand p { color: rgba(255,255,255,.85); }
+.card--dark .card__toggle { background: var(--yellow); color: var(--black); }
+
+/* ============ ACCESS BADGES (free vs paid) ============ */
+
+.card__access-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.card__access {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.card__access--cash { background: var(--yellow); color: var(--black); }
+.card__access--vip { background: var(--black); color: var(--yellow); }
+.card__attr {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+}
+
+/* ============ DJ LINEUP ============ */
+.dj-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+  margin-top: 16px;
+}
+.dj {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: var(--ink-2);
+  isolation: isolate;
+}
+.dj__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+.dj:hover .dj__img { transform: scale(1.04); }
+.dj__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: var(--white);
+  background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.85) 100%);
+}
+.dj__name {
+  font-family: var(--display);
+  font-size: clamp(20px, 2vw, 26px);
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  margin: 0;
+  line-height: 1.05;
+}
+.dj__role {
+  font-size: 12px;
+  color: rgba(255,255,255,.75);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 6px 0 0;
+}
+@media (min-width: 600px) {
+  .dj-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 900px) {
+  .dj-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+}
+
+/* ============ PARTNERS ============ */
+
+.presenting__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--gray-200);
+}
+.presenting__logo img {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  object-fit: contain;
+}
+.presenting__label {
+  display: inline-block;
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--yellow);
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+/* Two partners side by side: logo + label only, no body copy, so the
+   gallery below sits higher on the page. */
+.partner-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 16px 0 8px;
+}
+.partner-pair__item {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.partner-pair__item { justify-content: space-between; }
+/* Fixed box height keeps the two logos, and the labels under them,
+   on the same baseline even though one is an image and one is text. */
+.partner-pair .presenting__logo { width: 100%; height: 108px; }
+.partner-pair .presenting__label { margin-bottom: 0; }
+.partner-pair__wordmark {
+  font-family: var(--display);
+  font-size: clamp(15px, 1.7vw, 19px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.25;
+}
+@media (min-width: 720px) {
+  .partner-pair { grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+
+/* ============ GALLERY ============ */
+/* On a phone twenty square photos stacked two across ran 2150px, more than a
+   quarter of the whole page spent on last year's pictures. Two rows that swipe
+   sideways show the same twenty in about 350px. Desktop keeps the grid. */
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, 1fr);
+  grid-auto-columns: 44vw;
+  gap: 4px;
+  margin-top: 26px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.gallery::-webkit-scrollbar { display: none; }
+.gallery img { scroll-snap-align: start; }
+.gallery img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+@media (min-width: 720px) {
+  .gallery {
+    grid-auto-flow: row;
+    grid-template-rows: auto;
+    grid-template-columns: repeat(3, 1fr);
+    overflow-x: visible;
+    margin-top: 32px;
+  }
+}
+@media (min-width: 1080px) {
+  .gallery { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1400px) {
+  .gallery { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* ============ REGISTER ============ */
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* ---------- Narrow-screen nav + anchor offset ----------
+   1. A long nav.event_label wraps on phones and inflates the nav bar:
+      "TAHOE SKI WEEKEND" went to three lines at 375px and made it 89px tall.
+      Below 560px drop the label and let the logo carry the identity.
+   2. The nav is sticky, so jumping to a section from the nav links left the
+      heading underneath it. scroll-margin-top offsets the anchor.
+   Both are scoped under the wrapper ID by build_embed.py, so the
+   section[id] rule cannot reach Webflow's own sections.
+
+   Do not add `white-space: nowrap` to .brand-event. It overflows the brand
+   container at mid widths -- at 1024px "TAHOE SKI WEEKEND" ran 31px past it
+   and overlapped the nav links. Wrapping onto two lines there is correct. */
+
+@media (max-width: 560px) {
+  .brand-divider,
+  .brand-event { display: none; }
+  .nav { padding: 12px 16px; }
+}
+
+section[id] { scroll-margin-top: 78px; }
+/* A hidden section must stay hidden even where the host theme sets
+   `section { display: block }`, which would beat the UA [hidden] rule. */
+section[hidden] { display: none; }
+
+/* ===========================================================
+   Tahoe additions: countdown, flyer, passes, ski, lodging.
+   Written mobile-first -- the base rules are the phone layout and
+   min-width queries add columns. Generic enough to upstream.
+   =========================================================== */
+
+/* ---------- Countdown bar (sits above the nav) ---------- */
+.countdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 10px;
+  padding: 9px 16px;
+  background: var(--yellow);
+  color: var(--black);
+  text-align: center;
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.countdown[hidden] { display: none; }
+.countdown__label { opacity: .78; }
+.countdown__clock {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+
+/* ---------- Passes ---------- */
+.pass-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+  margin-top: 16px;
+}
+.pass {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 22px 20px 20px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+}
+.pass--feature {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+.pass__name {
+  font-family: var(--display);
+  font-size: 19px;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  margin: 0;
+  line-height: 1.1;
+}
+.pass--feature .pass__name { color: var(--yellow); }
+.pass__tag {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  margin: 7px 0 14px;
+}
+.pass--feature .pass__tag { color: rgba(255,255,255,.65); }
+.pass__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+.pass__list li {
+  position: relative;
+  padding-left: 20px;
+  font-family: var(--list);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.32;
+}
+.pass__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--yellow-deep);
+}
+.pass--feature .pass__list li::before { background: var(--yellow); }
+.pass__note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--gray-500);
+}
+.pass--feature .pass__note { color: rgba(255,255,255,.6); }
+.passes__foot {
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: var(--gray-500);
+}
+/* Weekend pass spans the top on phones so it reads as the headline option,
+   with the two day passes side by side under it; all three go left to right
+   as soon as there is room. */
+@media (min-width: 360px) {
+  .pass-grid { grid-template-columns: 1fr 1fr; }
+  .pass--feature { grid-column: 1 / -1; }
+}
+@media (min-width: 820px) {
+  .pass-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pass--feature { grid-column: auto; }
+}
+
+/* ---------- Simple bullet blocks (ski, logistics) ---------- */
+.ops-simple {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.ops-simple li {
+  padding: 16px 0;
+  border-top: 1px solid var(--gray-200);
+}
+.ops-simple li:last-child { border-bottom: 1px solid var(--gray-200); }
+.ops-simple h4 {
+  font-family: var(--display);
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 5px;
+}
+.ops-simple p { margin: 0; font-size: 15px; line-height: 1.5; }
+.ski__callout {
+  margin: 0 0 18px;
+  padding: 14px 16px 14px 18px;
+  border-radius: var(--radius);
+  /* Blue on purpose: everything else on the page is black and yellow, so the
+     one thing people must not miss gets the only other colour. */
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-deep) 100%);
+  border-left: 5px solid #8fc2ff;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Lodging ---------- */
+.room-grid {
+  display: grid;
+  gap: 10px;
+  /* Two up on every width: the two rates are a comparison, and stacked they
+     cost most of a phone screen to say two numbers. */
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 16px;
+}
+.room {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.room__name {
+  font-family: var(--display);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.room__rate {
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.room__unit { font-size: 13px; color: var(--gray-500); }
+.lodging__sub {
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 28px 0 10px;
+}
+.lodging__steps {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.lodging__note { margin: 16px 0 0; font-size: 14px; color: var(--gray-500); }
+@media (max-width: 480px) {
+  /* Half a phone's width per card: the rate has to come down with it so
+     "$283.33" stays on one line. */
+  .room { padding: 14px 13px; }
+  .room__name { font-size: 12px; letter-spacing: 0.03em; }
+  .room__rate { font-size: 22px; }
+  .room__unit { font-size: 12px; }
+}
+
+/* ---------- DJ tiles inside a rail ---------- */
+.rail--dj .rail__track > .dj {
+  flex: 0 0 190px;
+  scroll-snap-align: start;
+}
+@media (min-width: 720px) {
+  .rail--dj .rail__track > .dj { flex: 0 0 230px; }
+}
+
+/* ---------- Many partners ----------
+   .partner-pair is built for two logos on one baseline (108px box). With five
+   community partners that stacked to 1,340px on a phone. The --many modifier,
+   added by build.py past two items, drops to a compact grid. */
+.partner-pair--many {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.partner-pair--many .partner-pair__item {
+  padding: 14px 12px;
+  gap: 8px;
+  border-radius: var(--radius);
+}
+.partner-pair--many .presenting__logo { height: 54px; }
+.partner-pair--many .partner-pair__wordmark {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.partner-pair--many .presenting__label { font-size: 10px; }
+@media (min-width: 720px) {
+  .partner-pair--many { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+}
+
+/* Long DJ names (Jaymeebaaby) overflowed the 190px rail tile at the grid
+   font size, which is tuned for a full-width 5-up grid. */
+.rail--dj .dj__name {
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 720px) {
+  .rail--dj .dj__name { font-size: 20px; }
+}
+
+/* ---------- Flyer pop-up ---------- */
+.modal[hidden] { display: none; }
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.78);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.modal__box {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  max-height: calc(100vh - 40px);
+  /* Column so the flyer, and only the flyer, absorbs the shrink on a short
+     phone. The body keeps its natural height, which is what guarantees the
+     CTA stays on screen instead of hiding below the box's own scroll. */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--black);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  animation: modal-in .32s cubic-bezier(.2,.7,.3,1) both;
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(14px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .modal__box { animation: none; } }
+.modal__img {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  /* The flyer is 3:4, so at full width it is 507px tall in a 380px box, taller
+     on its own than a 667px phone can spare. min-height:0 lets flex shrink it
+     below that; contain keeps the whole flyer readable, and the letterboxing
+     is invisible because the bars match the box. */
+  flex: 0 1 auto;
+  min-height: 0;
+  object-fit: contain;
+  background: var(--black);
+}
+.modal__body {
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow-y: auto;      /* only bites if the copy alone outgrows the screen */
+  padding: 20px 22px 24px;
+}
+.modal__title {
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--white);
+  margin: 0 0 8px;
+}
+.modal__text {
+  font-size: 15px;
+  color: rgba(255,255,255,.75);
+  margin: 0 0 18px;
+}
+.modal__body .btn { width: 100%; justify-content: center; }
+.modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0,0,0,.6);
+  color: var(--white);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.modal__close:hover { background: var(--yellow); color: var(--black); }
+
+/* ---------- Day buckets ---------- */
+.day-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 18px;
+}
+.day {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius);
+  padding: 16px 14px;
+}
+.day__head { display: flex; flex-direction: column; margin-bottom: 12px; }
+.day__name {
+  font-family: var(--display);
+  font-size: 15px;
+  text-transform: uppercase;
+  color: var(--yellow);
+  line-height: 1.1;
+}
+.day__date {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  margin-top: 3px;
+}
+.day__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.day__list li { display: flex; flex-direction: column; }
+.day__time {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+.day__what {
+  font-family: var(--list);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(255,255,255,.9);
+  line-height: 1.3;
+}
+@media (min-width: 820px) {
+  .day-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+}
+
+/* ---------- Tick lists (ski, lodging) ---------- */
+.ticks {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  max-width: 720px;
+}
+.ticks li {
+  position: relative;
+  padding-left: 26px;
+  font-family: var(--list);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+.ticks li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--yellow-deep);
+}
+.ticks--tight { margin-top: 20px; }
+.ticks--tight li { font-size: 15px; }
+
+/* ---------- Hero "presents" lockup ---------- */
+.hero__presents {
+  font-family: var(--display);
+  font-size: clamp(10px, 2.6vw, 13px);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.82);
+  margin: 0 0 12px;
+}
+
+/* ---------- Countdown inside the pop-up ---------- */
+.modal__timer[hidden] { display: none; }
+.modal__timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin: 0 0 4px;
+  padding: 12px 10px;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+}
+.modal__timer .countdown__label {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+  opacity: 1;
+}
+.modal__timer .countdown__clock {
+  font-family: var(--display);
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  color: var(--yellow);
+  font-variant-numeric: tabular-nums;
+}
+.modal__when {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,.55);
+  margin: 8px 0 16px;
+}
+
+/* ---------- Swipe carousel (passes, schedule days) ----------
+   Phones get a snap-scrolling carousel; at 820px the track reverts to the
+   plain grid the .pass-grid / .day-grid rules describe and the arrows go away.
+   Separate from .rail: no cloning, no autoplay, order never changes. */
+.swipe { position: relative; }
+.swipe__viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -16px;
+  padding: 2px 16px 10px;
+  /* Matches the padding so a snapped card lines up with the text above it.
+     scroll-snap-align was `center`, which made a one-card scrollBy() land on
+     the far end instead of the next card. */
+  scroll-padding-left: 16px;
+}
+.swipe__viewport::-webkit-scrollbar { display: none; }
+.swipe__track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+}
+.swipe__track > * {
+  flex: 0 0 min(78vw, 310px);
+  scroll-snap-align: start;
+}
+.swipe__nav { display: none; }
+
+@media (min-width: 820px) {
+  .swipe__viewport {
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+  .swipe__track { display: grid; width: auto; }
+  .swipe__track > * { flex: initial; }
+  .swipe__nav {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* The carousel is a phone affordance; the grid needs no arrows, so they only
+   appear where the track still scrolls. */
+@media (max-width: 819px) {
+  .swipe__nav {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    /* Inside the 50px the .swipe reserves below the track. At -42px these sat
+       outside the box and landed on top of the paragraph that follows. */
+    bottom: 2px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .swipe { padding-bottom: 50px; }
+  /* Cards keep their natural height in the carousel. Stretching the two day
+     passes to match the taller weekend pass left a dead area under each. */
+  .swipe__track { align-items: flex-start; }
+  .swipe__nav--prev { left: calc(50% - 46px); }
+  .swipe__nav--next { left: calc(50% + 8px); }
+  .swipe__nav[disabled] { opacity: .3; cursor: default; }
+  .band--dark .swipe__nav { background: var(--white); color: var(--black); }
+}
+
+/* On a dark band the day cards sit on their own background already. */
+.swipe__track > .day { height: auto; }
+
+
+/* ---------- Community strip (static, four co-hosts, under the hero) ---- */
+.community {
+  background: var(--black);
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 14px 0;
+}
+.community__inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 14px;
+  /* No .container here: the marquee runs to the edges of the strip, so only
+     the label carries the page gutter. */
+  padding: 0 16px;
+}
+.community__label {
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.45);
+}
+.community__marks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+}
+.community__item {
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.82);
+  white-space: nowrap;
+}
+.community__item img { display: block; height: 22px; width: auto; }
+@media (max-width: 560px) {
+  .community__inner { gap: 10px; padding: 0 12px; }
+  .community__marks { gap: 8px 14px; }
+  .community__label { font-size: 10px; letter-spacing: 0.12em; }
+}
+@media (max-width: 400px) {
+  /* Side by side the caption eats half the strip. Stacking keeps both: without
+     "Co-hosted by" the four names scrolling past mean nothing to a stranger. */
+  .community__inner { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .community__label { font-size: 9px; }
+  .marquee--community { width: 100%; }
+}
+
+/* ---------- Partners marquee ------------------------------------------ */
+.marquee {
+  overflow: hidden;
+  margin-top: 26px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee__track {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  width: max-content;
+  /* The item list is emitted twice, so -50% lands exactly on the seam. */
+  animation: marquee 34s linear infinite;
+}
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+  .marquee { overflow-x: auto; }
+}
+.marquee__item {
+  flex: 0 0 auto;
+  text-align: center;
+}
+/* Fixed plate so a real logo and a text wordmark sit at the same size in the
+   row, whatever the artwork's own proportions are. */
+.marquee__item .presenting__logo {
+  width: 190px;
+  height: 104px;
+}
+.marquee__item .presenting__logo img { max-width: 150px; max-height: 68px; width: auto; }
+.partners__vendor {
+  margin: 30px 0 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.partners__vendor a { color: inherit; font-weight: 600; text-decoration: underline; }
+
+/* ---------- Lodging with the host hotel alongside --------------------- */
+.lodging__grid {
+  display: grid;
+  gap: 26px;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .lodging__grid { grid-template-columns: 1.1fr .9fr; gap: 40px; }
+}
+.lodging__media { margin: 0; }
+.lodging__media img {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.lodging__caption {
+  margin: 10px 2px 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.lodging__highlight {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--black);
+  color: var(--yellow);
+  font-family: var(--display);
+  font-size: 15px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+
+/* ---------- Tabs (passes, days, lodging + mountain) --------------------
+   Built for phones: a section that was four stacked cards becomes one panel
+   plus a bar. From 820px the bar disappears and every panel shows at once, so
+   the desktop grids (.pass-grid, .day-grid) lay out exactly as they did.
+
+   Panels are all visible until script.js adds data-tabs-ready, so the page
+   still reads end to end with JS off. */
+.tabs { margin-top: 18px; }
+.tabs__bar {
+  display: none;
+  gap: 6px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tabs__bar::-webkit-scrollbar { display: none; }
+.tabs[data-tabs-ready] .tabs__bar { display: flex; }
+.tabs__tab {
+  flex: 1 1 0;
+  min-width: max-content;
+  padding: 11px 12px;
+  border: 1px solid var(--gray-200);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink-2);
+  font-family: var(--list);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tabs__tab.is-active {
+  background: var(--black);
+  border-color: var(--black);
+  color: var(--white);
+}
+.band--dark .tabs__tab {
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.18);
+  color: rgba(255,255,255,.75);
+}
+.band--dark .tabs__tab.is-active {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--black);
+}
+/* Until JS runs, .pass-grid / .day-grid still own the layout. Once tabs are
+   live only one panel shows, so the grid would squeeze that single card into
+   a half-width column: on phones the panel container goes back to block. */
+.tabs[data-tabs-ready] .tabs__panels { display: block; }
+.tabs[data-tabs-ready] .tabs__panel { display: none; }
+.tabs[data-tabs-ready] .tabs__panel.is-active { display: block; }
+/* On a phone the tab you just pressed already names the panel, so repeating it
+   as a heading is a wasted line. Desktop has no bar, so there it is the only
+   thing telling lodging and the mountain apart. */
+.tabs__title {
+  display: none;
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+.lede--tab { margin: 0 0 16px; max-width: 720px; }
+.stay-grid { display: grid; gap: 28px; }
+
+@media (min-width: 820px) {
+  /* Desktop was fine as it was: no bar, every panel open, original grids. */
+  .tabs[data-tabs-ready] .tabs__bar { display: none; }
+  .tabs[data-tabs-ready] .tabs__panels { display: grid; }
+  /* display:contents so each .pass / .day is still a direct grid child and
+     rules like `.pass--feature { grid-column: 1 / -1 }` keep working. */
+  .tabs[data-tabs-ready] .tabs__panel { display: contents; }
+  .tabs[data-tabs-ready] .stay-grid .tabs__panel { display: block; }
+  .tabs__title { display: block; font-size: 26px; }
+}
+
+/* ---------- Sticky CTA bar (phones) ----------------------------------- */
+/* ---------- MOBILE CHROME: jump bar on top, CTA bar on the bottom ------
+   One piece of furniture in two halves, and they have to read that way.
+   Both are fixed, both appear on the same trigger once the hero is gone,
+   both sit on the same 24px gutter the content uses, and both are black so
+   yellow is left to mean one thing: the live item. The section you are in,
+   and the button. The CTA bar used to be a solid yellow slab on a 16px
+   gutter while the chips sat on their own, which is what made the page feel
+   like two designs stacked. */
+.jumpbar,
+.stickybar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 55;
+  background: var(--black);
+}
+.jumpbar[hidden],
+.stickybar[hidden] { display: none; }
+
+.jumpbar {
+  top: 0;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+/* The chip strip scrolls, and a chip sliced off at the edge reads as broken
+   rather than as "there is more". The fade says which. */
+.jumpbar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(10,10,10,0), var(--black) 72%);
+}
+.jumpbar__bar {
+  display: flex;
+  gap: 6px;
+  padding: 9px 40px 9px 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.jumpbar__bar::-webkit-scrollbar { display: none; }
+.jumpbar__link {
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.72);
+  font-family: var(--list);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.jumpbar__link.is-active {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--black);
+}
+
+.stickybar {
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 24px calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+.stickybar__note {
+  font-family: var(--list);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.25;
+  color: rgba(255,255,255,.72);
+}
+.stickybar__btn { padding: 11px 18px; font-size: 13px; white-space: nowrap; }
+
+@media (min-width: 820px) {
+  /* The nav button stays in view on desktop, so neither bar earns its space. */
+  .jumpbar,
+  .stickybar { display: none !important; }
+}
+@media (max-width: 819px) {
+  /* No padding-bottom reserved for the bar: it hides itself once the closing
+     section is on screen, so it never covers the last thing on the page and
+     there is no strip of dead space under it either. */
+  section[id] { scroll-margin-top: 56px; }
+}
+@media (max-width: 380px) {
+  .stickybar__note { display: none; }
+  .stickybar { justify-content: center; }
+  .stickybar__btn { width: 100%; text-align: center; }
+}
+
+/* ---------- Community marquee (co-hosts, under the hero) --------------- */
+.marquee--community {
+  margin-top: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.marquee--community .marquee__track {
+  gap: 34px;
+  animation-duration: 26s;
+}
+.marquee--community .marquee__item {
+  display: flex;
+  align-items: center;
+  height: 26px;
+}
+.marquee--community img { display: block; height: 26px; width: auto; }
+.community__wordmark {
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.85);
+  white-space: nowrap;
+}
+
+/* "Best value" sits on the same line as the label. Stacked it made the whole
+   tab bar two rows tall for one word of copy. The yellow chip reads on both
+   the white and the active black pill, so it needs no per-state colour. */
+.tabs__tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.tabs__flag {
+  font-family: var(--list);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  background: var(--yellow);
+  color: var(--black);
+  border-radius: 999px;
+  padding: 3px 6px;
+  white-space: nowrap;
+}
+/* Below 360px three tabs plus the chip stop fitting. The open panel's own
+   tag line still says "Best value", so the chip is the thing to drop. */
+@media (max-width: 359px) { .tabs__flag { display: none; } }
+
+/* The resort is the reason people book the ride days, so it leads the
+   mountain tab rather than sitting in grey lede type. */
+.ski__lede { color: var(--ink); font-weight: 600; font-size: 16px; margin-bottom: 14px; }
+
+/* ---------- FAQ ---------- */
+.faq { margin-top: 22px; display: grid; gap: 10px; }
+.faq__item {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  background: var(--white);
+  padding: 0 16px;
+}
+.faq__q {
+  display: block;
+  font-family: var(--display);
+  font-size: 16px;
+  line-height: 1.3;
+  padding: 15px 28px 15px 0;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q::after {
+  content: "+";
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--gray-500);
+}
+.faq__item[open] .faq__q::after { content: "\2013"; }
+.faq__a { padding: 0 0 16px; }
+.faq__a p { margin: 0 0 10px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.faq__a p:last-child { margin-bottom: 0; }
+@media (min-width: 820px) {
+  .faq__q { font-size: 18px; padding: 18px 30px 18px 0; }
+  .faq__a p { font-size: 16px; }
+}
+
+</style>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1495548463835448');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1495548463835448&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<div class="countdown" data-countdown="2026-11-29T23:59:59-08:00" data-ended="" hidden>
+  <span class="countdown__label">Early bird prices end in</span>
+  <span class="countdown__clock" data-countdown-clock></span>
+</div>
+
+<div class="modal" data-modal hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-label="Early bird passes are live.">
+    <button class="modal__close" type="button" data-modal-close aria-label="Close">&times;</button>
+    <img class="modal__img" src="images/flyer.jpg" alt="OTT Tahoe Ski WKND, February 18-21 2027, powered by Red Bull" />
+    <div class="modal__body">
+      <h2 class="modal__title">Early bird passes are live.</h2>
+      <p class="modal__text">The lowest price this weekend will ever be.</p>
+      <div class="modal__timer" data-countdown="2026-11-29T23:59:59-08:00" data-ended="" hidden>
+        <span class="countdown__label">Prices go up in</span>
+        <span class="countdown__clock" data-countdown-clock></span>
+      </div>
+      <p class="modal__when">Early bird ends Sunday, Nov 29 at 11:59PM PT</p>
+      <a class="btn btn--yellow btn--lg" data-register="Tahoe Ski WKND Pass" href="https://sweatpals.com/retreat/ott-tahoe-ski-weekend-b151f" target="_blank" rel="noopener">Get your pass</a>
+    </div>
+  </div>
+</div>
+<!-- Every CTA links straight to the ticketing page (cta.url in event.json). -->
+<header class="nav">
+  <a href="#top" class="nav__brand">
+    <img class="brand-mark" src="logos/ott.png" alt="Over The Top" />
+    <span class="brand-divider"></span>
+    <span class="brand-event">TAHOE SKI WKND</span>
+  </a>
+  <nav class="nav__links">
+    <a href="#passes">Passes</a>
+    <a href="#lineup">Lineup</a>
+    <a href="#lodging">Stay &amp; ride</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn btn--small btn--yellow" data-register="Tahoe Ski WKND Pass" href="https://sweatpals.com/retreat/ott-tahoe-ski-weekend-b151f" target="_blank" rel="noopener">Get your pass</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <img class="hero__bg" src="images/hero.jpg" alt="Bonfire and dancing at the OTT Tahoe Ski WKND après-ski" />
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <div class="hero__eyebrow">
+      <span class="dot"></span> South Lake Tahoe · Feb 18–21, 2027
+    </div>
+    <p class="hero__presents">Over The Top presents</p>
+    <h1 class="hero__title">
+      <span class="line">TAHOE</span>
+      <span class="line line--yellow">SKI WKND</span>
+    </h1>
+    <p style="font-family:var(--display); font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--yellow); margin:0 0 10px;">Festival atmosphere and global sounds are coming to the mountain</p>
+    <p style="font-family:var(--display); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:rgba(255,255,255,.75); margin:0 0 26px;">Powered by Red Bull</p>
+    <div class="hero__ctas">
+      <a class="btn btn--yellow btn--lg" data-register="Tahoe Ski WKND Pass" href="https://sweatpals.com/retreat/ott-tahoe-ski-weekend-b151f" target="_blank" rel="noopener">Get your pass →</a>
+      <a class="btn btn--ghost btn--lg" href="#passes">See the passes</a>
+    </div>
+  </div>
+  <div class="hero__scroll">scroll ↓</div>
+</section>
+
+<!-- COMMUNITY STRIP -->
+<div class="community">
+  <div class="community__inner">
+    <span class="community__label">Co-hosted by</span>
+    <div class="marquee marquee--community" aria-label="Co-hosts">
+      <div class="marquee__track">
+        <div class="marquee__item"><span class="community__wordmark">GL:DN:HR</span></div>
+        <div class="marquee__item"><span class="community__wordmark">Bay Fit Co</span></div>
+        <div class="marquee__item"><span class="community__wordmark">United Tribes of Africa</span></div>
+        <div class="marquee__item"><span class="community__wordmark">510 Society</span></div>
+        <div class="marquee__item"><span class="community__wordmark">GL:DN:HR</span></div>
+        <div class="marquee__item"><span class="community__wordmark">Bay Fit Co</span></div>
+        <div class="marquee__item"><span class="community__wordmark">United Tribes of Africa</span></div>
+        <div class="marquee__item"><span class="community__wordmark">510 Society</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VISION + STATS -->
+<section class="band band--yellow" id="vision" hidden>
+  <div class="container">
+    <div class="vision__grid">
+      <div class="vision__copy">
+        <span class="kicker">The vision</span>
+        <h2 class="h2">Come solo or bring the group chat. Leave with a whole new crew.</h2>
+      </div>
+      <div class="vision__stats">
+        <div class="stat"><div class="stat__num">3</div><div class="stat__label">Nights, Thu to Sun</div></div>
+        <div class="stat"><div class="stat__num">2</div><div class="stat__label">Days on the mountain</div></div>
+        <div class="stat"><div class="stat__num">10+</div><div class="stat__label">Festival-style DJ lineup</div></div>
+        <div class="stat"><div class="stat__num">21+</div><div class="stat__label">All experiences</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PASSES. TODO: Peek and Laelia confirmed against the live SweatPals listing Nov 28. Prices deliberately off this page. See OPEN-QUESTIONS.md. -->
+<section class="band" id="passes">
+  <div class="container">
+    <span class="kicker">Passes</span>
+    <h2 class="h2">Three ways in.</h2>
+    <div class="tabs" data-tabs>
+      <div class="tabs__bar" role="tablist" aria-label="Passes">
+        <button class="tabs__tab is-active" type="button" role="tab" id="passes-t0" aria-controls="passes-p0" aria-selected="true">Weekend<span class="tabs__flag">Best value</span></button>
+        <button class="tabs__tab" type="button" role="tab" id="passes-t1" aria-controls="passes-p1" aria-selected="false">Friday</button>
+        <button class="tabs__tab" type="button" role="tab" id="passes-t2" aria-controls="passes-p2" aria-selected="false">Saturday</button>
+      </div>
+      <div class="tabs__panels pass-grid">
+      <div class="tabs__panel is-active" role="tabpanel" id="passes-p0" aria-labelledby="passes-t0">
+      <article class="pass pass--feature">
+        <h3 class="pass__name">Weekend Pass</h3>
+        <p class="pass__tag">Best value · Thursday through Saturday</p>
+        <ul class="pass__list">
+          <li>Thursday: welcome reception bonfire</li>
+          <li>Ski and snowboard at Heavenly with group hosts, Friday and Saturday</li>
+          <li>Morning Pilates and recovery with 510 Society and Bay Fit Co</li>
+          <li>Friday: GL:DN:HR après-ski</li>
+          <li>Friday: Global Night at Peek Nightclub, hosted by United Tribes of Africa</li>
+          <li>Saturday: The Blend, Coffee &amp; R&amp;B après-ski, hosted by Over The Top</li>
+          <li>Saturday: The Finale at Peek Nightclub, hosted by Over The Top</li>
+        </ul>
+        <p class="pass__note">Limited to 300. Not sold at the door.</p>
+      </article>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="passes-p1" aria-labelledby="passes-t1">
+      <article class="pass">
+        <h3 class="pass__name">Friday Pass</h3>
+        <p class="pass__tag">Friday only</p>
+        <ul class="pass__list">
+          <li>Ski and snowboard at Heavenly with group hosts</li>
+          <li>Morning Pilates and recovery with 510 Society and Bay Fit Co</li>
+          <li>GL:DN:HR après-ski</li>
+          <li>Global Night at Peek Nightclub, hosted by United Tribes of Africa</li>
+        </ul>
+      </article>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="passes-p2" aria-labelledby="passes-t2">
+      <article class="pass">
+        <h3 class="pass__name">Saturday Pass</h3>
+        <p class="pass__tag">Saturday only</p>
+        <ul class="pass__list">
+          <li>Ski and snowboard at Heavenly with group hosts</li>
+          <li>Morning Pilates and recovery with 510 Society and Bay Fit Co</li>
+          <li>The Blend, Coffee &amp; R&amp;B après-ski, hosted by Over The Top</li>
+          <li>The Finale at Peek Nightclub, hosted by Over The Top</li>
+        </ul>
+      </article>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DJ LINEUP. TODO: Every DJ now has a 3:4 photo cropped from the press kits. Nai's source was only 840px wide so hers is upscaled; a bigger file would be better. -->
+<section class="band" id="lineup">
+  <div class="container">
+    <span class="kicker">The lineup</span>
+    <h2 class="h2">Who's playing.</h2>
+    <p class="lede" style="margin:-12px 0 24px; max-width:780px;">
+      Hip hop, R&amp;B, Latin, dancehall and Afrobeats across après-ski and nightlife.
+    </p>
+
+    <div class="rail rail--dj" data-rail>
+      <button class="rail__nav rail__nav--prev" type="button" aria-label="Previous">‹</button>
+      <div class="rail__viewport">
+        <div class="rail__track">
+      <article class="dj">
+        <img class="dj__img" src="images/dj-puffy.jpg" alt="DJ Puffy" />
+        <div class="dj__overlay">
+          <h3 class="dj__name">DJ Puffy</h3>
+          <p class="dj__role"></p>
+        </div>
+      </article>
+
+      <article class="dj">
+        <img class="dj__img" src="images/dj-peewee.jpg" alt="DJ Peewee" />
+        <div class="dj__overlay">
+          <h3 class="dj__name">DJ Peewee</h3>
+          <p class="dj__role"></p>
+        </div>
+      </article>
+
+      <article class="dj">
+        <img class="dj__img" src="images/dj-umami.jpg" alt="DJ Umami" />
+        <div class="dj__overlay">
+          <h3 class="dj__name">DJ Umami</h3>
+          <p class="dj__role"></p>
+        </div>
+      </article>
+
+      <article class="dj">
+        <img class="dj__img" src="images/dj-flygerian-jeff.jpg" alt="DJ Flygerian Jeff" />
+        <div class="dj__overlay">
+          <h3 class="dj__name">DJ Flygerian Jeff</h3>
+          <p class="dj__role"></p>
+        </div>
+      </article>
+
+      <article class="dj">
+        <img class="dj__img" src="images/dj-jaymeebaaby.jpg" alt="Jaymeebaaby" />
+        <div class="dj__overlay">
+          <h3 class="dj__name">Jaymeebaaby</h3>
+          <p class="dj__role"></p>
+        </div>
+      </article>
+
+      <article class="dj">
+        <img class="dj__img" src="images/dj-eli-in-the-mix.jpg" alt="Eli In The Mix" />
+        <div class="dj__overlay">
+          <h3 class="dj__name">Eli In The Mix</h3>
+          <p class="dj__role"></p>
+        </div>
+      </article>
+
+      <article class="dj">
+        <img class="dj__img" src="images/dj-rammie.jpg" alt="Rammie" />
+        <div class="dj__overlay">
+          <h3 class="dj__name">Rammie</h3>
+          <p class="dj__role"></p>
+        </div>
+      </article>
+
+      <article class="dj">
+        <img class="dj__img" src="images/dj-bb-cora.jpg" alt="BB Cora" />
+        <div class="dj__overlay">
+          <h3 class="dj__name">BB Cora</h3>
+          <p class="dj__role"></p>
+        </div>
+      </article>
+
+      <article class="dj">
+        <img class="dj__img" src="images/dj-lxxi.jpg" alt="DJ LXXI" />
+        <div class="dj__overlay">
+          <h3 class="dj__name">DJ LXXI</h3>
+          <p class="dj__role"></p>
+        </div>
+      </article>
+
+      <article class="dj">
+        <img class="dj__img" src="images/dj-myles-p.jpg" alt="Myles P" />
+        <div class="dj__overlay">
+          <h3 class="dj__name">Myles P</h3>
+          <p class="dj__role"></p>
+        </div>
+      </article>
+
+      <article class="dj">
+        <img class="dj__img" src="images/dj-nai.jpg" alt="Nai" />
+        <div class="dj__overlay">
+          <h3 class="dj__name">Nai</h3>
+          <p class="dj__role"></p>
+        </div>
+      </article>
+        </div>
+      </div>
+      <button class="rail__nav rail__nav--next" type="button" aria-label="Next">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- LODGING + MOUNTAIN. TODO: Needs two images I could not source: a photo of Margaritaville Resort for lodging.image, and a screenshot of the SweatPals checkout step where guests pick a room, for lodging.checkout_image. Layout already supports image + caption. -->
+<section class="band" id="lodging">
+  <div class="container">
+    <span class="kicker">Stay &amp; ride</span>
+    <h2 class="h2">Where you stay, where you ride.</h2>
+    <div class="tabs" data-tabs>
+      <div class="tabs__bar" role="tablist" aria-label="Lodging and the mountain">
+        <button class="tabs__tab is-active" type="button" role="tab" id="stay-t0" aria-controls="stay-p0" aria-selected="true">Lodging</button>
+        <button class="tabs__tab" type="button" role="tab" id="stay-t1" aria-controls="stay-p1" aria-selected="false">On the mountain</button>
+      </div>
+      <div class="tabs__panels stay-grid">
+      <div class="tabs__panel is-active" role="tabpanel" id="stay-p0" aria-labelledby="stay-t0">
+        <h3 class="tabs__title">Hosted at Margaritaville Resort.</h3>
+        <p class="lede lede--tab">Margaritaville Resort Lake Tahoe is holding a limited room block for our guests.</p>
+        <div class="lodging__grid">
+          <div>
+            <div class="room-grid">
+          <div class="room">
+            <span class="room__name">King room</span>
+            <span class="room__rate">$260</span>
+            <span class="room__unit">per room, per night</span>
+          </div>
+          <div class="room">
+            <span class="room__name">Double queen</span>
+            <span class="room__rate">$283.33</span>
+            <span class="room__unit">per room, per night</span>
+          </div>
+            </div>
+        <p class="lodging__highlight">$0 down to book. Reserve your room when you sign up.</p>
+            <ul class="ticks ticks--tight">
+          <li>Room prices include taxes and fees.</li>
+          <li>Payment is due to Margaritaville 30 days before the weekend.</li>
+            </ul>
+        <p class="lodging__note">Margaritaville Resort Lake Tahoe, South Lake Tahoe. Rooms are limited and can also be booked separately.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="stay-p1" aria-labelledby="stay-t1">
+        <h3 class="tabs__title">You won't be riding alone.</h3>
+        <p class="lede lede--tab ski__lede">Two days on the snow at Heavenly Mountain Resort.</p>
+        <ul class="ticks">
+        <li>Opt in at sign up and ride with the group.</li>
+        <li>OTT hosts take the group up together each morning.</li>
+        <li>Group lunch on the hill, then ride on.</li>
+        <li>Beginners ride with beginners.</li>
+        <li>We'll share a guide with what we suggest.</li>
+        </ul>
+        <p class="ski__callout">Lift passes and ski or snowboard rentals are a separate purchase.</p>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RUN OF SHOW. TODO: Night start times at Peek Nightclub are still not locked. -->
+<section class="band band--dark" id="schedule">
+  <div class="container">
+    <span class="kicker kicker--yellow">The weekend</span>
+    <h2 class="h2 h2--light">How it runs.</h2>
+    <div class="tabs" data-tabs>
+      <div class="tabs__bar" role="tablist" aria-label="Days">
+        <button class="tabs__tab is-active" type="button" role="tab" id="days-t0" aria-controls="days-p0" aria-selected="true">Thu</button>
+        <button class="tabs__tab" type="button" role="tab" id="days-t1" aria-controls="days-p1" aria-selected="false">Fri</button>
+        <button class="tabs__tab" type="button" role="tab" id="days-t2" aria-controls="days-p2" aria-selected="false">Sat</button>
+        <button class="tabs__tab" type="button" role="tab" id="days-t3" aria-controls="days-p3" aria-selected="false">Sun</button>
+      </div>
+      <div class="tabs__panels day-grid">
+      <div class="tabs__panel is-active" role="tabpanel" id="days-p0" aria-labelledby="days-t0">
+      <article class="day">
+        <header class="day__head">
+          <span class="day__name">Thursday</span>
+          <span class="day__date">Feb 18</span>
+        </header>
+        <ul class="day__list">
+          <li>
+            <span class="day__time">6–8PM</span>
+            <span class="day__what">Welcome reception bonfire</span>
+          </li>
+        </ul>
+      </article>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="days-p1" aria-labelledby="days-t1">
+      <article class="day">
+        <header class="day__head">
+          <span class="day__name">Friday</span>
+          <span class="day__date">Feb 19</span>
+        </header>
+        <ul class="day__list">
+          <li>
+            <span class="day__time">8AM-3PM</span>
+            <span class="day__what">Ski and snowboard at Heavenly with group hosts</span>
+          </li>
+          <li>
+            <span class="day__time">8AM-12PM</span>
+            <span class="day__what">Pilates and recovery with 510 Society and Bay Fit Co</span>
+          </li>
+          <li>
+            <span class="day__time">5–9PM</span>
+            <span class="day__what">GL:DN:HR après-ski</span>
+          </li>
+          <li>
+            <span class="day__time">Night</span>
+            <span class="day__what">Global Night at Peek Nightclub, hosted by United Tribes of Africa</span>
+          </li>
+        </ul>
+      </article>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="days-p2" aria-labelledby="days-t2">
+      <article class="day">
+        <header class="day__head">
+          <span class="day__name">Saturday</span>
+          <span class="day__date">Feb 20</span>
+        </header>
+        <ul class="day__list">
+          <li>
+            <span class="day__time">8AM-3PM</span>
+            <span class="day__what">Ski and snowboard at Heavenly with group hosts</span>
+          </li>
+          <li>
+            <span class="day__time">8AM-12PM</span>
+            <span class="day__what">Pilates and recovery with 510 Society and Bay Fit Co</span>
+          </li>
+          <li>
+            <span class="day__time">5–9PM</span>
+            <span class="day__what">The Blend, Coffee &amp; R&amp;B après-ski, hosted by Over The Top</span>
+          </li>
+          <li>
+            <span class="day__time">Night</span>
+            <span class="day__what">The Finale at Peek Nightclub, hosted by Over The Top</span>
+          </li>
+        </ul>
+      </article>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="days-p3" aria-labelledby="days-t3">
+      <article class="day">
+        <header class="day__head">
+          <span class="day__name">Sunday</span>
+          <span class="day__date">Feb 21</span>
+        </header>
+        <ul class="day__list">
+          <li>
+            <span class="day__time">Checkout</span>
+            <span class="day__what">Head home</span>
+          </li>
+        </ul>
+      </article>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS. TODO: Red Bull and Laelia still need logo files; Red Bull asked us not to use theirs, so it stays a wordmark. Drop files in logos/ at 1200px. -->
+<section class="band band--cream" id="partners">
+  <div class="container text-center">
+    <span class="kicker">Partners</span>
+    <h2 class="h2">Powered by Red Bull and Laelia Tequila.</h2>
+
+    <div class="marquee" aria-label="Partners">
+      <div class="marquee__track">
+        <div class="marquee__item">
+          <div class="presenting__logo">
+            <span class="partner-pair__wordmark">RED BULL</span>
+          </div>
+        </div>
+
+        <div class="marquee__item">
+          <div class="presenting__logo">
+            <span class="partner-pair__wordmark">LAELIA<br />TEQUILA</span>
+          </div>
+        </div>
+
+        <div class="marquee__item">
+          <div class="presenting__logo">
+            <img src="logos/skam-artist.png" alt="S.K.A.M. Artist" />
+          </div>
+        </div>
+        <div class="marquee__item">
+          <div class="presenting__logo">
+            <span class="partner-pair__wordmark">RED BULL</span>
+          </div>
+        </div>
+
+        <div class="marquee__item">
+          <div class="presenting__logo">
+            <span class="partner-pair__wordmark">LAELIA<br />TEQUILA</span>
+          </div>
+        </div>
+
+        <div class="marquee__item">
+          <div class="presenting__logo">
+            <img src="logos/skam-artist.png" alt="S.K.A.M. Artist" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="band" id="gallery">
+  <div class="container">
+    <span class="kicker">Last year</span>
+    <h2 class="h2">Came solo. Left with a whole new crew.</h2>
+  </div>
+  <div class="gallery">
+    <img src="images/gallery-1.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-2.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-3.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-4.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-5.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-6.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-7.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-8.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-9.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-10.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-11.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-12.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-13.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-14.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-15.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-16.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-17.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-18.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-19.jpg" alt="" loading="lazy" />
+    <img src="images/gallery-20.jpg" alt="" loading="lazy" />
+  </div>
+</section>
+
+<!-- FAQ. TODO: Answers drawn from the live SweatPals listing and the pass copy. Confirm the Dec 15 date before the page goes live. -->
+<section class="band band--cream" id="faq">
+  <div class="container container--narrow">
+    <span class="kicker">Questions</span>
+    <h2 class="h2">Before you book.</h2>
+    <div class="faq">
+      <details class="faq__item">
+        <summary class="faq__q">Do I need a lift ticket?</summary>
+        <div class="faq__a"><p>Yes. Lift passes and ski or snowboard rentals are a separate purchase and are not part of your OTT pass.</p>
+<p>We ride Heavenly Mountain Resort, and we'll share a guide with what we suggest before the weekend.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">I've never skied. Should I still come?</summary>
+        <div class="faq__a"><p>Yes. Beginners ride with beginners, and OTT hosts take the group up together each morning.</p>
+<p>Plenty of the weekend never touches the mountain: morning Pilates and recovery, the après-ski sessions, and two nights at Peek.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">Can I come on my own?</summary>
+        <div class="faq__a"><p>That's how most people come. Come solo or bring the group chat, and leave with a whole new crew.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">Where does everyone stay?</summary>
+        <div class="faq__a"><p>Margaritaville Resort Lake Tahoe is holding a limited room block for our guests. A king room is $260 per night and a double queen is $283.33 per night, taxes and fees included.</p>
+<p>It's $0 down to book: reserve your room when you sign up, and payment is due to Margaritaville 30 days before the weekend. Rooms can also be booked separately.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">How do I get there from the Bay Area?</summary>
+        <div class="faq__a"><p>A round-trip shuttle from the Bay Area to Tahoe is available as an add-on when you sign up.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">Are passes refundable?</summary>
+        <div class="faq__a"><p>Passes are non-refundable, but they are transferable. If you can't make it, you can pass yours to someone else.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">Is there an age limit?</summary>
+        <div class="faq__a"><p>Yes. Every experience across the weekend is 21+.</p></div>
+      </details>
+      <details class="faq__item">
+        <summary class="faq__q">When do I choose which events I'm doing?</summary>
+        <div class="faq__a"><p>Pass holders get an email on December 15 to pick their events for the weekend.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER / CTA -->
+<section class="band band--yellow" id="register">
+  <div class="container container--narrow text-center">
+    <span class="kicker">Get in</span>
+    <h2 class="h2" style="margin-bottom:32px;">Grab your pass now before prices go up.</h2>
+    <div class="cta-row">
+      <a class="btn btn--black btn--lg" data-register="Tahoe Ski WKND Pass" href="https://sweatpals.com/retreat/ott-tahoe-ski-weekend-b151f" target="_blank" rel="noopener">Get your pass →</a>
+    </div>
+    <p style="margin:24px 0 0; font-size:14px; color:var(--ink-2);">
+      Questions? DM <a href="https://instagram.com/overthetopxp" target="_blank" rel="noopener" style="font-weight:600; text-decoration:underline;">@overthetopxp</a>
+      or email <a href="mailto:admin@overthetopxp.com" style="font-weight:600; text-decoration:underline;">admin@overthetopxp.com</a>
+    </p>
+    <p style="margin:10px 0 0; font-size:14px; color:var(--ink-2);">
+      Partnerships and sponsorships: <a href="mailto:gabriel@overthetopxp.com" style="font-weight:600; text-decoration:underline;">gabriel@overthetopxp.com</a>
+    </p>
+  </div>
+</section>
+
+<!-- JUMP BAR (phones only) -->
+<div class="jumpbar" data-jumpbar hidden>
+  <div class="jumpbar__bar" role="navigation" aria-label="Jump to a section">
+    <a class="jumpbar__link" href="#passes">Passes</a>
+    <a class="jumpbar__link" href="#lineup">Lineup</a>
+    <a class="jumpbar__link" href="#lodging">Stay &amp; ride</a>
+    <a class="jumpbar__link" href="#schedule">Schedule</a>
+    <a class="jumpbar__link" href="#gallery">Last year</a>
+    <a class="jumpbar__link" href="#faq">FAQ</a>
+  </div>
+</div>
+
+<!-- STICKY MOBILE CTA -->
+<div class="stickybar" data-stickybar hidden>
+  <span class="stickybar__note">South Lake Tahoe · Feb 18–21, 2027</span>
+  <a class="btn btn--yellow stickybar__btn" data-register="Tahoe Ski WKND Pass" href="https://sweatpals.com/retreat/ott-tahoe-ski-weekend-b151f" target="_blank" rel="noopener">Get your pass</a>
+</div>
+
+<script>
+// Tappable programming cards: toggle .is-open
+document.querySelectorAll('[data-card]').forEach((card) => {
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    if (e.target.closest('.rail__nav')) return;
+    if (card.hasAttribute('aria-hidden')) return;
+    card.classList.toggle('is-open');
+  });
+});
+
+// Carousel rails: continuous auto-scroll that seamlessly loops + arrow nav.
+// We duplicate the track contents in JS so once the user (or auto-scroll)
+// reaches the end of the original set, we silently jump scroll position
+// back to the start of the duplicate set, giving an infinite-loop feel.
+document.querySelectorAll('[data-rail]').forEach((rail) => {
+  const viewport = rail.querySelector('.rail__viewport');
+  const track = rail.querySelector('.rail__track');
+  const prevBtn = rail.querySelector('.rail__nav--prev');
+  const nextBtn = rail.querySelector('.rail__nav--next');
+  if (!viewport || !track) return;
+
+  // Clone all cards once to enable seamless looping. Clones are marked
+  // aria-hidden so card-click handlers ignore them.
+  const originals = Array.from(track.children);
+  let originalsWidth = 0; // computed after layout
+  originals.forEach((card) => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.setAttribute('tabindex', '-1');
+    track.appendChild(clone);
+  });
+
+  const measure = () => {
+    // Width of one original set (including the gap that follows it)
+    const styles = getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap || '16') || 0;
+    let w = 0;
+    originals.forEach((c) => { w += c.offsetWidth + gap; });
+    originalsWidth = w;
+  };
+
+  const stepSize = () => {
+    const card = track.querySelector('.card--rail');
+    if (!card) return viewport.clientWidth * 0.8;
+    const styles = getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap || '16') || 0;
+    return card.offsetWidth + gap;
+  };
+
+  // If scroll position has passed the originals set, wrap silently to
+  // the equivalent position within the originals set (no smooth scroll).
+  const normalize = () => {
+    if (!originalsWidth) return;
+    if (viewport.scrollLeft >= originalsWidth) {
+      viewport.scrollLeft = viewport.scrollLeft - originalsWidth;
+    } else if (viewport.scrollLeft < 0) {
+      viewport.scrollLeft = viewport.scrollLeft + originalsWidth;
+    }
+  };
+
+  let autoTimer = null;
+  let hoverPaused = false;
+
+  const tick = () => {
+    if (hoverPaused) return;
+    viewport.scrollBy({ left: stepSize(), behavior: 'smooth' });
+  };
+
+  const startAuto = () => {
+    if (autoTimer) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    autoTimer = setInterval(tick, 4200);
+  };
+
+  const stopAuto = () => {
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = null;
+  };
+
+  // Wrap after each smooth-scroll completes (~ 600ms is generous)
+  let normalizeTimer = null;
+  viewport.addEventListener('scroll', () => {
+    clearTimeout(normalizeTimer);
+    normalizeTimer = setTimeout(normalize, 500);
+  }, { passive: true });
+
+  prevBtn?.addEventListener('click', () => {
+    viewport.scrollBy({ left: -stepSize(), behavior: 'smooth' });
+  });
+  nextBtn?.addEventListener('click', () => {
+    viewport.scrollBy({ left: stepSize(), behavior: 'smooth' });
+  });
+
+  // Pause only while pointer is over the rail; resume on leave.
+  // Auto-scroll never stops permanently; it always resumes.
+  rail.addEventListener('mouseenter', () => { hoverPaused = true; });
+  rail.addEventListener('mouseleave', () => { hoverPaused = false; });
+
+  // Re-measure on resize
+  window.addEventListener('resize', () => {
+    requestAnimationFrame(measure);
+  });
+
+  // Wait for images to settle so widths are accurate
+  if (document.readyState === 'complete') {
+    measure();
+  } else {
+    window.addEventListener('load', measure, { once: true });
+  }
+  // Fallback in case the load event has already fired
+  setTimeout(measure, 600);
+
+  setTimeout(startAuto, 1800);
+});
+
+// Reveal-on-scroll for non-marquee cards (marquee cards animate via the track)
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.stat').forEach((el) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(14px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  io.observe(el);
+});
+
+// Meta Pixel: Register CTA clicks. The links leave for the ticketing page, so
+// this is the only place registration intent is recorded. content_name comes
+// from data-register (cta.pixel_name in event.json). There is no Amplitude:
+// earlier sites called window.amplitude without ever loading it.
+document.querySelectorAll('[data-register]').forEach((el) => {
+  el.addEventListener('click', () => {
+    if (typeof window.fbq === 'function') {
+      const section = el.closest('section');
+      window.fbq('track', 'Lead', {
+        content_name: el.dataset.register || 'Register',
+        content_category: section ? section.id || 'unknown' : 'nav'
+      });
+    }
+  });
+});
+
+// Countdown to the on-sale moment. The bar ships hidden with empty digits and
+// is only revealed once this runs, so a browser with JS off never sees an
+// empty yellow strip, and a stale cached page never shows a negative clock.
+document.querySelectorAll('[data-countdown]').forEach((bar) => {
+  const clock = bar.querySelector('[data-countdown-clock]');
+  const target = Date.parse(bar.dataset.countdown);
+  if (!clock || Number.isNaN(target)) return;
+
+  const label = bar.querySelector('.countdown__label');
+  const endedLabel = bar.dataset.ended || '';
+
+  const pad = (n) => String(n).padStart(2, '0');
+
+  // Declared before tick() runs: the first call is synchronous, and on a page
+  // whose target has already passed it reaches clearInterval immediately. A
+  // `const timer` below would still be in its temporal dead zone there, and the
+  // ReferenceError would kill every script after this block.
+  let timer = null;
+
+  const tick = () => {
+    const left = target - Date.now();
+    if (left <= 0) {
+      // Past the target: swap to the ended message, or hide if none given.
+      if (endedLabel) {
+        if (label) label.textContent = endedLabel;
+        clock.textContent = '';
+        bar.hidden = false;
+      } else {
+        bar.hidden = true;
+      }
+      clearInterval(timer);
+      timer = false;
+      return;
+    }
+    const d = Math.floor(left / 86400000);
+    const h = Math.floor((left % 86400000) / 3600000);
+    const m = Math.floor((left % 3600000) / 60000);
+    const s = Math.floor((left % 60000) / 1000);
+    clock.textContent = (d > 0 ? d + 'd ' : '') + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's';
+    bar.hidden = false;
+  };
+
+  tick();
+  if (timer !== false) timer = setInterval(tick, 1000);
+});
+
+// Flyer pop-up. Shows shortly after load, once per browser session, and never
+// on top of a page the visitor arrived at via an in-page anchor. Dismissal is
+// remembered in sessionStorage (wrapped: it throws in private mode).
+document.querySelectorAll('[data-modal]').forEach((modal) => {
+  const KEY = 'ott-modal-seen';
+  let seen = false;
+  try { seen = sessionStorage.getItem(KEY) === '1'; } catch (err) { seen = false; }
+  if (seen || window.location.hash) return;
+
+  let lastFocus = null;
+
+  const close = () => {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    try { sessionStorage.setItem(KEY, '1'); } catch (err) { /* private mode */ }
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  };
+
+  const open = () => {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const first = modal.querySelector('.modal__close');
+    if (first) first.focus();
+  };
+
+  modal.querySelectorAll('[data-modal-close]').forEach((el) => {
+    el.addEventListener('click', close);
+  });
+  // Taking the CTA counts as answering it.
+  modal.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) close();
+  });
+
+  setTimeout(open, 900);
+});
+
+// Swipe carousels (passes, schedule days). Arrows move one card at a time and
+// disable at the ends, so nothing wraps around: these are ordered options, not
+// a looping marquee like the DJ rail.
+document.querySelectorAll('[data-swipe]').forEach((swipe) => {
+  const viewport = swipe.querySelector('.swipe__viewport');
+  const track = swipe.querySelector('.swipe__track');
+  const prev = swipe.querySelector('.swipe__nav--prev');
+  const next = swipe.querySelector('.swipe__nav--next');
+  if (!viewport || !track) return;
+
+  const step = () => {
+    const first = track.firstElementChild;
+    if (!first) return viewport.clientWidth;
+    const styles = getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap || '12') || 0;
+    return first.getBoundingClientRect().width + gap;
+  };
+
+  const sync = () => {
+    // When the grid takes over at 820px there is nothing left to scroll.
+    const scrollable = viewport.scrollWidth - viewport.clientWidth > 2;
+    [prev, next].forEach((b) => { if (b) b.hidden = !scrollable; });
+    if (!scrollable) return;
+    if (prev) prev.disabled = viewport.scrollLeft <= 2;
+    if (next) next.disabled = viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 2;
+  };
+
+  prev?.addEventListener('click', () => viewport.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next?.addEventListener('click', () => viewport.scrollBy({ left: step(), behavior: 'smooth' }));
+  viewport.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', () => requestAnimationFrame(sync));
+  sync();
+  setTimeout(sync, 400);
+});
+
+// Tabs (passes, schedule days, lodging + mountain). The markup ships with every
+// panel visible; the data-tabs-ready attribute set here is what lets the CSS
+// hide the inactive ones, so a visitor with JS off still reads the whole page
+// instead of only the first tab.
+document.querySelectorAll('[data-tabs]').forEach((group) => {
+  const bar = group.querySelector('.tabs__bar');
+  const tabs = Array.from(group.querySelectorAll('.tabs__tab'));
+  const panels = Array.from(group.querySelectorAll('.tabs__panel'));
+  if (!bar || tabs.length < 2 || tabs.length !== panels.length) return;
+
+  const select = (i) => {
+    tabs.forEach((t, n) => {
+      t.classList.toggle('is-active', n === i);
+      t.setAttribute('aria-selected', n === i ? 'true' : 'false');
+    });
+    panels.forEach((p, n) => p.classList.toggle('is-active', n === i));
+  };
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    // Left/right arrows move between tabs, which is what a tablist should do.
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      select(next);
+      tabs[next].focus();
+    });
+  });
+
+  select(0);
+  group.setAttribute('data-tabs-ready', '');
+});
+
+// Sticky CTA bar on phones. Hidden while the hero is on screen, because the
+// hero has its own button and two at once is just noise; shown from the moment
+// the hero scrolls away so the decision is never more than one tap off.
+// Both bars appear and disappear together, on the same two landmarks: they
+// are off while the hero is on screen, and off again once the closing
+// section is, where the page's own button is right there and a second one
+// stacked under it just reads as a mistake.
+(() => {
+  const bars = document.querySelectorAll('[data-stickybar], [data-jumpbar]');
+  const hero = document.querySelector('.hero');
+  if (!bars.length || !hero || !('IntersectionObserver' in window)) return;
+  const ends = [hero, document.getElementById('register')].filter(Boolean);
+  const showing = new Map();
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => showing.set(entry.target, entry.isIntersecting));
+    const atAnEnd = ends.some((el) => showing.get(el));
+    bars.forEach((bar) => { bar.hidden = atAnEnd; });
+  }, { threshold: 0 });
+  ends.forEach((el) => watcher.observe(el));
+})();
+
+// Jump bar: highlight the chip for whatever section you are currently in.
+// The jumping itself is plain anchors plus scroll-margin-top, so this is
+// only the highlight and it can fail without breaking navigation.
+document.querySelectorAll('[data-jumpbar]').forEach((group) => {
+  const bar = group.querySelector('.jumpbar__bar');
+  const links = Array.from(group.querySelectorAll('.jumpbar__link'));
+  if (!bar || links.length < 2) return;
+
+  const targets = links
+    .map((a) => ({ link: a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+    .filter((t) => t.el);
+  if (!targets.length) return;
+
+  const keepChipInView = (el) => {
+    const b = bar.getBoundingClientRect();
+    const e = el.getBoundingClientRect();
+    if (e.left < b.left) bar.scrollLeft += e.left - b.left - 12;
+    else if (e.right > b.right) bar.scrollLeft += e.right - b.right + 12;
+  };
+
+  let current = null;
+  const sync = () => {
+    // Deliberately runs while the bar is still hidden, so it is already
+    // showing the right chip at the moment it is revealed.
+    const line = (bar.getBoundingClientRect().bottom || 56) + 4;
+    let found = targets[0];
+    targets.forEach((t) => {
+      if (t.el.getBoundingClientRect().top <= line) found = t;
+    });
+    if (found === current) return;
+    current = found;
+    targets.forEach((t) => t.link.classList.toggle('is-active', t === found));
+    if (bar.offsetParent !== null) keepChipInView(found.link);
+  };
+
+  let queued = false;
+  window.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; sync(); });
+  }, { passive: true });
+  window.addEventListener('resize', sync);
+  // The reveal flips [hidden] on the wrapper; re-run so the strip scrolls the
+  // live chip into view the first time anyone sees it.
+  if ('MutationObserver' in window) {
+    new MutationObserver(() => { current = null; sync(); })
+      .observe(group, { attributes: true, attributeFilter: ['hidden'] });
+  }
+  sync();
+});
+
+</script>
+</body>
+</html>

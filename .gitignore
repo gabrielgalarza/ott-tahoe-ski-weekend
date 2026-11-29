@@ -1,0 +1,10 @@
+.DS_Store
+tests/kitchen-sink.html
+__pycache__/
+_paste-test.html
+
+# Internal: this repo is public because GitHub Pages serves the assets.
+# OPEN-QUESTIONS.md carries pricing stages, sponsor terms and contact
+# mismatches that are deliberately kept off the published page.
+OPEN-QUESTIONS.md
+CLAUDE.md

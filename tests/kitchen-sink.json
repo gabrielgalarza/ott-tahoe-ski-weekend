@@ -1,0 +1,272 @@
+{
+  "site": {
+    "pages_base": "https://gabrielgalarza.github.io/the-blend-coffee-and-rb-las-vegas/",
+    "scope_id": "blend-vegas",
+    "webflow_url": "https://www.overthetopxp.com/theblendvegas",
+    "title": "The Blend: Coffee & R&B Day Party · Las Vegas · November 14, 2026",
+    "description": "The Blend comes to Las Vegas. Over The Top's Coffee & R&B Day Party on Saturday, November 14, 2026, 11AM-3PM. R&B classics with Jaymeebaaby, coffee & matcha, a $200 sing-along, and a complimentary coffee or matcha for the first 50 guests. Tickets from $20. Register now. 21+.",
+    "og_title": "The Blend: Coffee & R&B Day Party · Las Vegas · Nov 14, 2026",
+    "og_description": "Over The Top's Coffee & R&B Day Party is coming to Las Vegas. Saturday, November 14, 2026, 11AM-3PM. Register now. 21+.",
+    "og_image": "images/hero.jpg",
+    "meta_pixel_id": "1495548463835448"
+  },
+  "cta": {
+    "label": "Register here",
+    "url": "https://sweatpals.com/event/the-blend-coffee-and-rb-las-vegas",
+    "pixel_name": "The Blend Vegas Register"
+  },
+  "nav": {
+    "event_label": "THE BLEND · VEGAS"
+  },
+  "hero": {
+    "image": "images/hero.jpg",
+    "image_alt": "The Blend Coffee & R&B Day Party crowd",
+    "eyebrow": "Las Vegas · Sat Nov 14, 2026 · 11AM–3PM",
+    "title": [
+      {
+        "text": "THE"
+      },
+      {
+        "text": "BLEND",
+        "style": "yellow"
+      },
+      {
+        "text": "COFFEE & R&B DAY PARTY",
+        "style": "small"
+      }
+    ],
+    "subtitle": "The Blend comes to Las Vegas",
+    "presented_by": "Presented by Sponsor",
+    "secondary_cta": {
+      "label": "See what's included",
+      "href": "#included"
+    },
+    "good_to_know": "Tickets from $20 · 21+ event · Venue TBA · First 50 guests to arrive get a complimentary coffee or matcha · Dress code: coffee tones, matcha colors accepted."
+  },
+  "vision": {
+    "kicker": "The vision",
+    "headline": "Coffee, matcha, R&B classics, and a $200 sing-along contest.",
+    "body": "Over The Top is bringing their concept “The Blend” from the Bay to Las Vegas: a Coffee & R&B Day Party built around your R&B classics, your café drink or espresso martini of choice, and our infamous sing-along contest.",
+    "stats": [
+      {
+        "num": "$20+",
+        "label": "Tickets from"
+      },
+      {
+        "num": "$200",
+        "label": "Sing-along prize"
+      },
+      {
+        "num": "4hrs",
+        "label": "Of programming"
+      },
+      {
+        "num": "50",
+        "label": "Complimentary coffees & matchas"
+      }
+    ]
+  },
+  "included": {
+    "nav": "Included",
+    "kicker": "The experience",
+    "headline": "Included in your experience.",
+    "lede": "The DJs, the $200 sing-along, the photo booth, and a complimentary coffee or matcha for the first 50 guests to arrive. All included in your experience.",
+    "cards": [
+      {
+        "image": "images/jaymeebaaby.jpg",
+        "alt": "Jaymeebaaby DJing a live R&B set",
+        "title": "Live R&B DJ Sets",
+        "body": "R&B classics all afternoon with Jaymeebaaby. More names to be announced.",
+        "badge": "Free",
+        "attr": "with entry",
+        "sub": "All afternoon"
+      },
+      {
+        "image": "images/singalong-cash-prize.jpg",
+        "alt": "Winner holding the sing-along prize check at a past Blend",
+        "title": "$200 Sing-Along Contest",
+        "body": "Grab the mic for the $200 sing-along contest. Your R&B moment, best voice takes the cash."
+      },
+      {
+        "image": "images/cafe.jpg",
+        "alt": "First coffee or matcha free",
+        "title": "Complimentary Coffee or Matcha",
+        "body": "The first 50 guests to arrive get a complimentary coffee or matcha latte, courtesy of OTT."
+      },
+      {
+        "image": "images/momentus-photo-booth.jpg",
+        "alt": "Photo booth",
+        "title": "Photo Booth",
+        "body": "A photo booth with keepsake prints all afternoon."
+      }
+    ]
+  },
+  "vip": {
+    "nav": "VIP",
+    "kicker": "VIP / Members",
+    "headline": "What's included with VIP access.",
+    "lede": "VIP tickets include coffee, matcha and specialty cocktails. OTT members are automatically VIPs. Your membership includes VIP access.",
+    "cards": [
+      {
+        "image": "images/vip-matcha.jpg",
+        "alt": "Coffee and matcha lattes",
+        "badge": "Included",
+        "attr": "VIP & members",
+        "title": "Coffee & Matcha",
+        "sub": "Café lattes included with VIP",
+        "body": "Coffee and matcha lattes are included for VIP and members."
+      },
+      {
+        "image": "images/vip-espresso.jpg",
+        "alt": "Espresso martini tower",
+        "badge": "Included · 21+",
+        "attr": "VIP & members",
+        "title": "Specialty Cocktails",
+        "sub": "Included with VIP",
+        "body": "Specialty cocktails are included for VIP and members. 21+."
+      },
+      {
+        "image": "images/vip-lounge.jpg",
+        "alt": "OTT members at a past Blend",
+        "badge": "Members",
+        "attr": "automatic",
+        "title": "Members Are VIP",
+        "sub": "Your membership includes VIP access",
+        "body": "OTT members are automatically VIPs at The Blend. No separate VIP ticket needed."
+      }
+    ]
+  },
+  "lineup": {
+    "nav": "Lineup",
+    "kicker": "The lineup",
+    "headline": "R&B all afternoon.",
+    "lede": "Jaymeebaaby on the decks, with more names still to be announced. Classics, deep cuts, and the songs you forgot you knew every word to.",
+    "djs": [
+      {
+        "name": "Jaymeebaaby",
+        "role": "R&B set",
+        "image": "images/jaymeebaaby.jpg"
+      },
+      {
+        "name": "More TBA",
+        "role": "Announced soon"
+      }
+    ]
+  },
+  "onsite": {
+    "nav": "On site",
+    "kicker": "Provided on site",
+    "headline": "Café, food & bar.",
+    "lede": "Café, kitchen and bar open all afternoon. 21+ for the bar.",
+    "cards": [
+      {
+        "image": "images/coffee-matcha.jpg",
+        "alt": "The Café",
+        "badge": "Pay as you go",
+        "attr": "on site",
+        "title": "The Café",
+        "sub": "11 AM – 3 PM",
+        "body": "Full café menu all afternoon."
+      },
+      {
+        "image": "images/food.jpg",
+        "alt": "Food",
+        "badge": "Pay as you go",
+        "attr": "on site",
+        "title": "Food",
+        "sub": "All day",
+        "body": "Bites and small plates for purchase."
+      }
+    ]
+  },
+  "schedule": {
+    "nav": "Schedule",
+    "kicker": "Run of show",
+    "headline": "A day designed to flow.",
+    "lede": "Times may shift.",
+    "items": [
+      {
+        "time": "11:00 AM",
+        "title": "Doors open",
+        "sub": "Café opens"
+      },
+      {
+        "time": "1:30 PM",
+        "title": "Sing-along contest",
+        "sub": "Main floor"
+      }
+    ]
+  },
+  "venue": {
+    "nav": "When & where",
+    "todo": "",
+    "kicker": "When & where",
+    "headline": "Saturday, November 14, 2026.",
+    "lede": "11 AM – 3 PM in Las Vegas. Venue to be announced.",
+    "maps_url": "https://maps.google.com/?q=Las+Vegas",
+    "note": "21+ event · All tickets non-refundable"
+  },
+  "partners": {
+    "nav": "Partners",
+    "kicker": "Partners",
+    "headline": "Presented by Sponsor.",
+    "items": [
+      {
+        "logo": "logos/ott.png",
+        "alt": "Sponsor",
+        "label": "Presenting sponsor"
+      },
+      {
+        "wordmark": [
+          "Venue",
+          "Coffee + Kitchen"
+        ],
+        "label": "Venue partner"
+      }
+    ]
+  },
+  "gallery": {
+    "kicker": "Past editions",
+    "headline": "What it actually looks like.",
+    "images": [
+      "images/gallery-1.jpg",
+      "images/gallery-2.jpg",
+      "images/gallery-3.jpg",
+      "images/gallery-4.jpg",
+      "images/gallery-5.jpg",
+      "images/gallery-6.jpg",
+      "images/gallery-7.jpg",
+      "images/gallery-8.jpg",
+      "images/gallery-9.jpg",
+      "images/gallery-10.jpg",
+      "images/gallery-11.jpg",
+      "images/gallery-12.jpg",
+      "images/gallery-13.jpg",
+      "images/gallery-14.jpg",
+      "images/gallery-15.jpg",
+      "images/gallery-16.jpg",
+      "images/cash-prize.jpg",
+      "images/fans.jpg",
+      "images/gallery30.jpg",
+      "images/gallery31.jpg",
+      "images/hella-bees.jpg",
+      "images/singalong.jpg",
+      "images/vip-lounge.jpg",
+      "images/dj-flygerian-jeff.jpg",
+      "images/espresso-martini.jpg",
+      "images/the-last-drip.jpg",
+      "images/venue.jpg"
+    ]
+  },
+  "register": {
+    "nav": "Register",
+    "kicker": "Get in",
+    "headline": "Register now and lock your spot.",
+    "body": "Tickets from $20. Saturday, November 14, 11 AM – 3 PM in Las Vegas. Capacity is limited."
+  },
+  "contact": {
+    "instagram": "overthetopxp",
+    "email": "experienceott@gmail.com"
+  },
+  "_comment": "Kitchen-sink config: every section and option turned on. Used by tests/check.py to verify markup and CSS. Not a real event."
+}

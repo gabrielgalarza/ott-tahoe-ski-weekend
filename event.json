@@ -1,0 +1,442 @@
+{
+  "site": {
+    "pages_base": "https://gabrielgalarza.github.io/ott-tahoe-ski-weekend/",
+    "scope_id": "ott-tahoe",
+    "webflow_url": "https://www.overthetopxp.com/tahoeskiweekend",
+    "title": "OTT Tahoe Ski WKND · Feb 18-21, 2027 · Powered by Red Bull",
+    "description": "Over The Top brings global sounds to the mountain. February 18-21, 2027 at the Margaritaville Resort Lake Tahoe. Wellness, après-ski, nightlife and a festival-style DJ lineup. Come solo, leave with a whole new crew. 21+.",
+    "og_title": "OTT Tahoe Ski WKND · Feb 18-21, 2027",
+    "og_description": "Global sounds on the mountain. Wellness, après-ski, nightlife and a festival-style DJ lineup. Come solo, leave with a whole new crew.",
+    "og_image": "images/flyer.jpg",
+    "meta_pixel_id": "1495548463835448"
+  },
+  "countdown": {
+    "label": "Early bird prices end in",
+    "target": "2026-11-29T23:59:59-08:00",
+    "ended_label": ""
+  },
+  "cta": {
+    "label": "Get your pass",
+    "url": "https://sweatpals.com/retreat/ott-tahoe-ski-weekend-b151f",
+    "pixel_name": "Tahoe Ski WKND Pass"
+  },
+  "nav": {
+    "event_label": "TAHOE SKI WKND"
+  },
+  "modal": {
+    "image": "images/flyer.jpg",
+    "alt": "OTT Tahoe Ski WKND, February 18-21 2027, powered by Red Bull",
+    "headline": "Early bird passes are live.",
+    "body": "The lowest price this weekend will ever be.",
+    "cta_label": "Get your pass",
+    "show_timer": true,
+    "timer_label": "Prices go up in",
+    "drop_note": "Early bird ends Sunday, Nov 29 at 11:59PM PT"
+  },
+  "hero": {
+    "image": "images/hero.jpg",
+    "image_alt": "Bonfire and dancing at the OTT Tahoe Ski WKND après-ski",
+    "eyebrow": "South Lake Tahoe · Feb 18–21, 2027",
+    "title": [
+      {
+        "text": "TAHOE"
+      },
+      {
+        "text": "SKI WKND",
+        "style": "yellow"
+      }
+    ],
+    "subtitle": "Festival atmosphere and global sounds are coming to the mountain",
+    "presented_by": "Powered by Red Bull",
+    "secondary_cta": {
+      "label": "See the passes",
+      "href": "#passes"
+    },
+    "presents": "Over The Top presents"
+  },
+  "community": {
+    "label": "Co-hosted by",
+    "todo": "Wordmarks until the four co-host logo files arrive. Drop them in logos/ at 1200px and swap each item to {logo, alt}.",
+    "items": [
+      {
+        "wordmark": "GL:DN:HR"
+      },
+      {
+        "wordmark": "Bay Fit Co"
+      },
+      {
+        "wordmark": "United Tribes of Africa"
+      },
+      {
+        "wordmark": "510 Society"
+      }
+    ]
+  },
+  "vision": {
+    "hidden": true,
+    "nav": "",
+    "kicker": "The vision",
+    "headline": "Come solo or bring the group chat. Leave with a whole new crew.",
+    "stats": [
+      {
+        "num": "3",
+        "label": "Nights, Thu to Sun"
+      },
+      {
+        "num": "2",
+        "label": "Days on the mountain"
+      },
+      {
+        "num": "10+",
+        "label": "Festival-style DJ lineup"
+      },
+      {
+        "num": "21+",
+        "label": "All experiences"
+      }
+    ]
+  },
+  "passes": {
+    "nav": "Passes",
+    "todo": "Peek and Laelia confirmed against the live SweatPals listing Nov 28. Prices deliberately off this page. See OPEN-QUESTIONS.md.",
+    "kicker": "Passes",
+    "headline": "Three ways in.",
+    "items": [
+      {
+        "feature": true,
+        "name": "Weekend Pass",
+        "tag": "Best value · Thursday through Saturday",
+        "events": [
+          "Thursday: welcome reception bonfire",
+          "Ski and snowboard at Heavenly with group hosts, Friday and Saturday",
+          "Morning Pilates and recovery with 510 Society and Bay Fit Co",
+          "Friday: GL:DN:HR après-ski",
+          "Friday: Global Night at Peek Nightclub, hosted by United Tribes of Africa",
+          "Saturday: The Blend, Coffee & R&B après-ski, hosted by Over The Top",
+          "Saturday: The Finale at Peek Nightclub, hosted by Over The Top"
+        ],
+        "note": "Limited to 300. Not sold at the door.",
+        "tab_flag": "Best value"
+      },
+      {
+        "name": "Friday Pass",
+        "tag": "Friday only",
+        "events": [
+          "Ski and snowboard at Heavenly with group hosts",
+          "Morning Pilates and recovery with 510 Society and Bay Fit Co",
+          "GL:DN:HR après-ski",
+          "Global Night at Peek Nightclub, hosted by United Tribes of Africa"
+        ]
+      },
+      {
+        "name": "Saturday Pass",
+        "tag": "Saturday only",
+        "events": [
+          "Ski and snowboard at Heavenly with group hosts",
+          "Morning Pilates and recovery with 510 Society and Bay Fit Co",
+          "The Blend, Coffee & R&B après-ski, hosted by Over The Top",
+          "The Finale at Peek Nightclub, hosted by Over The Top"
+        ]
+      }
+    ]
+  },
+  "lineup": {
+    "nav": "Lineup",
+    "todo": "Every DJ now has a 3:4 photo cropped from the press kits. Nai's source was only 840px wide so hers is upscaled; a bigger file would be better.",
+    "kicker": "The lineup",
+    "headline": "Who's playing.",
+    "lede": "Hip hop, R&B, Latin, dancehall and Afrobeats across après-ski and nightlife.",
+    "djs": [
+      {
+        "name": "DJ Puffy",
+        "image": "images/dj-puffy.jpg",
+        "alt": "DJ Puffy"
+      },
+      {
+        "name": "DJ Peewee",
+        "image": "images/dj-peewee.jpg",
+        "alt": "DJ Peewee"
+      },
+      {
+        "name": "DJ Umami",
+        "image": "images/dj-umami.jpg",
+        "alt": "DJ Umami"
+      },
+      {
+        "name": "DJ Flygerian Jeff",
+        "image": "images/dj-flygerian-jeff.jpg",
+        "alt": "DJ Flygerian Jeff"
+      },
+      {
+        "name": "Jaymeebaaby",
+        "image": "images/dj-jaymeebaaby.jpg",
+        "alt": "Jaymeebaaby"
+      },
+      {
+        "name": "Eli In The Mix",
+        "image": "images/dj-eli-in-the-mix.jpg",
+        "alt": "Eli In The Mix"
+      },
+      {
+        "name": "Rammie",
+        "image": "images/dj-rammie.jpg",
+        "alt": "Rammie"
+      },
+      {
+        "name": "BB Cora",
+        "image": "images/dj-bb-cora.jpg",
+        "alt": "BB Cora"
+      },
+      {
+        "name": "DJ LXXI",
+        "image": "images/dj-lxxi.jpg",
+        "alt": "DJ LXXI"
+      },
+      {
+        "name": "Myles P",
+        "image": "images/dj-myles-p.jpg",
+        "alt": "Myles P"
+      },
+      {
+        "name": "Nai",
+        "image": "images/dj-nai.jpg",
+        "alt": "Nai"
+      }
+    ]
+  },
+  "ski": {
+    "nav": "",
+    "todo": "Confirm who the ski and snowboard hosts are, and whether there is a rental or lift-ticket partner to point people at (Oct 27 notes mention Powderhouse and Ski Butlers).",
+    "kicker": "On the mountain",
+    "callout": "Lift passes and ski or snowboard rentals are a separate purchase.",
+    "headline": "You won't be riding alone.",
+    "lede": "Two days on the snow at Heavenly Mountain Resort.",
+    "points": [
+      "Opt in at sign up and ride with the group.",
+      "OTT hosts take the group up together each morning.",
+      "Group lunch on the hill, then ride on.",
+      "Beginners ride with beginners.",
+      "We'll share a guide with what we suggest."
+    ],
+    "tab": "On the mountain"
+  },
+  "lodging": {
+    "nav": "Stay & ride",
+    "kicker": "Stay & ride",
+    "headline": "Hosted at Margaritaville Resort.",
+    "rooms": [
+      {
+        "name": "King room",
+        "rate": "$260",
+        "unit": "per room, per night"
+      },
+      {
+        "name": "Double queen",
+        "rate": "$283.33",
+        "unit": "per room, per night"
+      }
+    ],
+    "points": [
+      "Room prices include taxes and fees.",
+      "Payment is due to Margaritaville 30 days before the weekend."
+    ],
+    "note": "Margaritaville Resort Lake Tahoe, South Lake Tahoe. Rooms are limited and can also be booked separately.",
+    "lede": "Margaritaville Resort Lake Tahoe is holding a limited room block for our guests.",
+    "highlight": "$0 down to book. Reserve your room when you sign up.",
+    "todo": "Needs two images I could not source: a photo of Margaritaville Resort for lodging.image, and a screenshot of the SweatPals checkout step where guests pick a room, for lodging.checkout_image. Layout already supports image + caption.",
+    "section_headline": "Where you stay, where you ride.",
+    "tab": "Lodging"
+  },
+  "schedule": {
+    "nav": "Schedule",
+    "todo": "Night start times at Peek Nightclub are still not locked.",
+    "kicker": "The weekend",
+    "headline": "How it runs.",
+    "days": [
+      {
+        "name": "Thursday",
+        "date": "Feb 18",
+        "items": [
+          {
+            "time": "6–8PM",
+            "title": "Welcome reception bonfire"
+          }
+        ]
+      },
+      {
+        "name": "Friday",
+        "date": "Feb 19",
+        "items": [
+          {
+            "time": "8AM-3PM",
+            "title": "Ski and snowboard at Heavenly with group hosts"
+          },
+          {
+            "time": "8AM-12PM",
+            "title": "Pilates and recovery with 510 Society and Bay Fit Co"
+          },
+          {
+            "time": "5–9PM",
+            "title": "GL:DN:HR après-ski"
+          },
+          {
+            "time": "Night",
+            "title": "Global Night at Peek Nightclub, hosted by United Tribes of Africa"
+          }
+        ]
+      },
+      {
+        "name": "Saturday",
+        "date": "Feb 20",
+        "items": [
+          {
+            "time": "8AM-3PM",
+            "title": "Ski and snowboard at Heavenly with group hosts"
+          },
+          {
+            "time": "8AM-12PM",
+            "title": "Pilates and recovery with 510 Society and Bay Fit Co"
+          },
+          {
+            "time": "5–9PM",
+            "title": "The Blend, Coffee & R&B après-ski, hosted by Over The Top"
+          },
+          {
+            "time": "Night",
+            "title": "The Finale at Peek Nightclub, hosted by Over The Top"
+          }
+        ]
+      },
+      {
+        "name": "Sunday",
+        "date": "Feb 21",
+        "items": [
+          {
+            "time": "Checkout",
+            "title": "Head home"
+          }
+        ]
+      }
+    ]
+  },
+  "partners": {
+    "nav": "",
+    "todo": "Red Bull and Laelia still need logo files; Red Bull asked us not to use theirs, so it stays a wordmark. Drop files in logos/ at 1200px.",
+    "kicker": "Partners",
+    "headline": "Powered by Red Bull and Laelia Tequila.",
+    "items": [
+      {
+        "wordmark": [
+          "RED BULL"
+        ]
+      },
+      {
+        "wordmark": [
+          "LAELIA",
+          "TEQUILA"
+        ]
+      },
+      {
+        "logo": "logos/skam-artist.png",
+        "alt": "S.K.A.M. Artist"
+      }
+    ]
+  },
+  "gallery": {
+    "nav": "",
+    "kicker": "Last year",
+    "headline": "Came solo. Left with a whole new crew.",
+    "images": [
+      "images/gallery-1.jpg",
+      "images/gallery-2.jpg",
+      "images/gallery-3.jpg",
+      "images/gallery-4.jpg",
+      "images/gallery-5.jpg",
+      "images/gallery-6.jpg",
+      "images/gallery-7.jpg",
+      "images/gallery-8.jpg",
+      "images/gallery-9.jpg",
+      "images/gallery-10.jpg",
+      "images/gallery-11.jpg",
+      "images/gallery-12.jpg",
+      "images/gallery-13.jpg",
+      "images/gallery-14.jpg",
+      "images/gallery-15.jpg",
+      "images/gallery-16.jpg",
+      "images/gallery-17.jpg",
+      "images/gallery-18.jpg",
+      "images/gallery-19.jpg",
+      "images/gallery-20.jpg"
+    ]
+  },
+  "faq": {
+    "nav": "FAQ",
+    "kicker": "Questions",
+    "headline": "Before you book.",
+    "todo": "Answers drawn from the live SweatPals listing and the pass copy. Confirm the Dec 15 date before the page goes live.",
+    "items": [
+      {
+        "q": "Do I need a lift ticket?",
+        "a": [
+          "Yes. Lift passes and ski or snowboard rentals are a separate purchase and are not part of your OTT pass.",
+          "We ride Heavenly Mountain Resort, and we'll share a guide with what we suggest before the weekend."
+        ]
+      },
+      {
+        "q": "I've never skied. Should I still come?",
+        "a": [
+          "Yes. Beginners ride with beginners, and OTT hosts take the group up together each morning.",
+          "Plenty of the weekend never touches the mountain: morning Pilates and recovery, the après-ski sessions, and two nights at Peek."
+        ]
+      },
+      {
+        "q": "Can I come on my own?",
+        "a": [
+          "That's how most people come. Come solo or bring the group chat, and leave with a whole new crew."
+        ]
+      },
+      {
+        "q": "Where does everyone stay?",
+        "a": [
+          "Margaritaville Resort Lake Tahoe is holding a limited room block for our guests. A king room is $260 per night and a double queen is $283.33 per night, taxes and fees included.",
+          "It's $0 down to book: reserve your room when you sign up, and payment is due to Margaritaville 30 days before the weekend. Rooms can also be booked separately."
+        ]
+      },
+      {
+        "q": "How do I get there from the Bay Area?",
+        "a": [
+          "A round-trip shuttle from the Bay Area to Tahoe is available as an add-on when you sign up."
+        ]
+      },
+      {
+        "q": "Are passes refundable?",
+        "a": [
+          "Passes are non-refundable, but they are transferable. If you can't make it, you can pass yours to someone else."
+        ]
+      },
+      {
+        "q": "Is there an age limit?",
+        "a": [
+          "Yes. Every experience across the weekend is 21+."
+        ]
+      },
+      {
+        "q": "When do I choose which events I'm doing?",
+        "a": [
+          "Pass holders get an email on December 15 to pick their events for the weekend."
+        ]
+      }
+    ]
+  },
+  "register": {
+    "nav": "",
+    "kicker": "Get in",
+    "headline": "Grab your pass now before prices go up."
+  },
+  "contact": {
+    "instagram": "overthetopxp",
+    "email": "admin@overthetopxp.com",
+    "partner_line": "Partnerships and sponsorships:",
+    "partner_email": "gabriel@overthetopxp.com"
+  }
+}
