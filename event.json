@@ -12,7 +12,7 @@
   },
   "countdown": {
     "label": "Early bird prices end in",
-    "target": "2026-11-29T23:59:59-08:00",
+    "target": "2026-12-04T23:59:59-08:00",
     "ended_label": ""
   },
   "cta": {
@@ -31,7 +31,7 @@
     "cta_label": "Get your pass",
     "show_timer": true,
     "timer_label": "Prices go up in",
-    "drop_note": "Early bird ends Sunday, Nov 29 at 11:59PM PT"
+    "drop_note": "Early bird ends Friday, Dec 4 at 11:59PM PT"
   },
   "hero": {
     "image": "images/hero.jpg",
