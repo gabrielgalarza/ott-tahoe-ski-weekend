@@ -1576,14 +1576,20 @@ section[hidden] { display: none; }
 .stay-grid { display: grid; gap: 28px; }
 
 @media (min-width: 820px) {
-  /* Desktop was fine as it was: no bar, every panel open, original grids. */
-  .tabs[data-tabs-ready] .tabs__bar { display: none; }
-  .tabs[data-tabs-ready] .tabs__panels { display: grid; }
+  /* Desktop was fine as it was: no bar, every panel open, original grids.
+     .tabs--always opts out and keeps its bar and one panel at every width:
+     lodging and the mountain are two unrelated panels, and stacking them
+     on desktop just made one very long column. */
+  .tabs[data-tabs-ready]:not(.tabs--always) .tabs__bar { display: none; }
+  .tabs[data-tabs-ready]:not(.tabs--always) .tabs__panels { display: grid; }
   /* display:contents so each .pass / .day is still a direct grid child and
      rules like `.pass--feature { grid-column: 1 / -1 }` keep working. */
-  .tabs[data-tabs-ready] .tabs__panel { display: contents; }
-  .tabs[data-tabs-ready] .stay-grid .tabs__panel { display: block; }
+  .tabs[data-tabs-ready]:not(.tabs--always) .tabs__panel { display: contents; }
+  .tabs[data-tabs-ready]:not(.tabs--always) .stay-grid .tabs__panel { display: block; }
   .tabs__title { display: block; font-size: 26px; }
+  /* Tabs stretch to fill their bar, which on a full-width desktop
+     container turns two of them into two enormous pills. */
+  .tabs--always .tabs__bar { max-width: 420px; }
 }
 
 /* ---------- Sticky CTA bar (phones) ----------------------------------- */
@@ -2065,7 +2071,7 @@ src="https://www.facebook.com/tr?id=1495548463835448&ev=PageView&noscript=1"
   <div class="container">
     <span class="kicker">Stay &amp; ride</span>
     <h2 class="h2">Where you stay, where you ride.</h2>
-    <div class="tabs" data-tabs>
+    <div class="tabs tabs--always" data-tabs>
       <div class="tabs__bar" role="tablist" aria-label="Lodging and the mountain">
         <button class="tabs__tab is-active" type="button" role="tab" id="stay-t0" aria-controls="stay-p0" aria-selected="true">Lodging</button>
         <button class="tabs__tab" type="button" role="tab" id="stay-t1" aria-controls="stay-p1" aria-selected="false">On the mountain</button>
@@ -2210,11 +2216,10 @@ src="https://www.facebook.com/tr?id=1495548463835448&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- PARTNERS. TODO: Red Bull and Laelia still need logo files; Red Bull asked us not to use theirs, so it stays a wordmark. Drop files in logos/ at 1200px. -->
+<!-- PARTNERS. TODO: Red Bull stays a text wordmark on purpose: they asked us not to use their logo. Confirmed Nov 28. -->
 <section class="band band--cream" id="partners">
   <div class="container text-center">
     <span class="kicker">Partners</span>
-    <h2 class="h2">Powered by Red Bull and Laelia Tequila.</h2>
 
     <div class="partner-row">
         <div class="marquee__item">
@@ -2225,7 +2230,7 @@ src="https://www.facebook.com/tr?id=1495548463835448&ev=PageView&noscript=1"
 
         <div class="marquee__item">
           <div class="presenting__logo">
-            <span class="partner-pair__wordmark">LAELIA<br />TEQUILA</span>
+            <img src="logos/laelia-tequila.png" alt="Laelia Tequila" />
           </div>
         </div>
 

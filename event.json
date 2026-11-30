@@ -319,9 +319,8 @@
   },
   "partners": {
     "nav": "",
-    "todo": "Red Bull and Laelia still need logo files; Red Bull asked us not to use theirs, so it stays a wordmark. Drop files in logos/ at 1200px.",
+    "todo": "Red Bull stays a text wordmark on purpose: they asked us not to use their logo. Confirmed Nov 28.",
     "kicker": "Partners",
-    "headline": "Powered by Red Bull and Laelia Tequila.",
     "items": [
       {
         "wordmark": [
@@ -329,10 +328,8 @@
         ]
       },
       {
-        "wordmark": [
-          "LAELIA",
-          "TEQUILA"
-        ]
+        "logo": "logos/laelia-tequila.png",
+        "alt": "Laelia Tequila"
       },
       {
         "logo": "logos/skam-artist.png",

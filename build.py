@@ -365,7 +365,7 @@ def lineup(cfg):
 """ % (e(s["kicker"]), e(s["headline"]), e(s.get("lede", "")), "\n".join(tiles))
 
 
-def tabs(panels, group, label, panels_cls=""):
+def tabs(panels, group, label, panels_cls="", always=False):
     """Tab bar plus panels: one screen of content instead of four stacked ones.
 
     `panels` is a list of (tab label, panel html). Mobile is the whole point of
@@ -374,6 +374,11 @@ def tabs(panels, group, label, panels_cls=""):
 
     Panels are visible until script.js sets data-tabs-ready, so a visitor with
     JS off reads everything rather than only the first tab.
+
+    `always` keeps the tabs at every width. Passes and days want the desktop
+    grid (three passes side by side reads as a comparison), but lodging and the
+    mountain are two unrelated panels, and stacking them on desktop just made a
+    very long column.
     """
     btns, bodies = [], []
     for n, item in enumerate(panels):
@@ -394,7 +399,7 @@ def tabs(panels, group, label, panels_cls=""):
             '      <div class="tabs__panel%s" role="tabpanel" id="%s-p%d"'
             ' aria-labelledby="%s-t%d">\n%s      </div>'
             % (" is-active" if on else "", group, n, group, n, body))
-    return """    <div class="tabs" data-tabs>
+    return """    <div class="tabs%s" data-tabs>
       <div class="tabs__bar" role="tablist" aria-label="%s">
 %s
       </div>
@@ -402,7 +407,8 @@ def tabs(panels, group, label, panels_cls=""):
 %s
       </div>
     </div>
-""" % (e(label), "\n".join(btns), panels_cls, "\n".join(bodies))
+""" % (" tabs--always" if always else "", e(label), "\n".join(btns),
+       panels_cls, "\n".join(bodies))
 
 
 def swipe(inner, track_cls, label):
@@ -528,11 +534,12 @@ def partners(cfg):
 
     return "\n" + section_open("partners", s, "band band--cream", "PARTNERS") + """  <div class="container text-center">
     <span class="kicker">%s</span>
-    <h2 class="h2">%s</h2>
-
+%s
 %s%s  </div>
 </section>
-""" % (e(s["kicker"]), e(s["headline"]), marks, vendor)
+""" % (e(s["kicker"]),
+       ('    <h2 class="h2">%s</h2>' % e(s["headline"])) if s.get("headline") else "",
+       marks, vendor)
 
 
 def gallery(cfg):
@@ -757,7 +764,7 @@ def stay(cfg):
 %s  </div>
 </section>
 """ % (e(head.get("kicker", "")), e(head.get("section_headline", "Where you stay, where you ride.")),
-       tabs(panels, "stay", "Lodging and the mountain", "stay-grid"))
+       tabs(panels, "stay", "Lodging and the mountain", "stay-grid", always=True))
 
 
 def faq(cfg):

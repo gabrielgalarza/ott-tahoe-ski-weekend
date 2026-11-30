@@ -1524,14 +1524,20 @@
 #ott-tahoe .b-stay-grid{ display: grid; gap: 28px; }
 
 @media (min-width: 820px){
-  /* Desktop was fine as it was: no bar, every panel open, original grids. */
-  #ott-tahoe .b-tabs[data-tabs-ready] .b-tabs__bar{ display: none; }
-  #ott-tahoe .b-tabs[data-tabs-ready] .b-tabs__panels{ display: grid; }
+  /* Desktop was fine as it was: no bar, every panel open, original grids.
+     .b-tabs--always opts out and keeps its bar and one panel at every width:
+     lodging and the mountain are two unrelated panels, and stacking them
+     on desktop just made one very long column. */
+  #ott-tahoe .b-tabs[data-tabs-ready]:not(.b-tabs--always) .b-tabs__bar{ display: none; }
+  #ott-tahoe .b-tabs[data-tabs-ready]:not(.b-tabs--always) .b-tabs__panels{ display: grid; }
   /* display:contents so each .b-pass / .b-day is still a direct grid child and
      rules like `.b-pass--feature { grid-column: 1 / -1 }` keep working. */
-  #ott-tahoe .b-tabs[data-tabs-ready] .b-tabs__panel{ display: contents; }
-  #ott-tahoe .b-tabs[data-tabs-ready] .b-stay-grid .b-tabs__panel{ display: block; }
-  #ott-tahoe .b-tabs__title{ display: block; font-size: 26px; }}
+  #ott-tahoe .b-tabs[data-tabs-ready]:not(.b-tabs--always) .b-tabs__panel{ display: contents; }
+  #ott-tahoe .b-tabs[data-tabs-ready]:not(.b-tabs--always) .b-stay-grid .b-tabs__panel{ display: block; }
+  #ott-tahoe .b-tabs__title{ display: block; font-size: 26px; }
+  /* Tabs stretch to fill their bar, which on a full-width desktop
+     container turns two of them into two enormous pills. */
+  #ott-tahoe .b-tabs--always .b-tabs__bar{ max-width: 420px; }}
 
 /* ---------- Sticky CTA bar (phones) ----------------------------------- */
 /* ---------- MOBILE CHROME: jump bar on top, CTA bar on the bottom ------
