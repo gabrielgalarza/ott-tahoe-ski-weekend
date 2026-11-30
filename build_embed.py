@@ -243,6 +243,23 @@ def scope_css(s):
     return "".join(res)
 
 
+def ascii_entities(html):
+    """Replace every non-ASCII character with an HTML numeric entity.
+
+    The embed is pasted by hand, and the clipboard is the weak link: on a shell
+    with no UTF-8 locale (LANG unset, which is this machine) pbcopy reads the
+    file's UTF-8 bytes as MacRoman, so the clipboard ends up holding "\u00ac\u2211"
+    where the file had "\u00b7". That text is what Webflow stores, and the live page
+    showed "SOUTH LAKE TAHOE \u00ac\u2211 FEB 18\u2018\u00c4\u00ec21".
+
+    Entities are plain ASCII, so no encoding step in the chain can corrupt
+    them, and the browser renders them identically. Safe for markup only:
+    entities are NOT decoded inside <script> or <style>, so this must never be
+    run over those (embed.js and embed.css are pure ASCII anyway).
+    """
+    return "".join(c if ord(c) < 128 else "&#%d;" % ord(c) for c in html)
+
+
 def load_config():
     global BASE, SCOPE, LABEL
     if BASE and SCOPE:
@@ -295,6 +312,8 @@ def main():
         lambda m: '%s="%s%s' % (m.group(1), BASE, m.group(2)),
         body,
     )
+
+    body = ascii_entities(body)
 
     # Bump the query string so browsers drop the previously cached bundle.
     ver = re.search(r"styles\.css\?v=(\w+)", html)
