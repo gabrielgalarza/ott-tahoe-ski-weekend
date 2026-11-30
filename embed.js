@@ -110,7 +110,21 @@ document.querySelectorAll('[data-rail]').forEach((rail) => {
   // Fallback in case the load event has already fired
   setTimeout(measure, 600);
 
-  setTimeout(startAuto, 1800);
+  // Hold at the first card until the rail is actually on screen. Started on a
+  // timer instead, the lineup had already scrolled several DJs along by the
+  // time anyone reached it, so the carousel never opened on DJ Puffy.
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        obs.disconnect();
+        setTimeout(startAuto, 1800);
+      });
+    }, { threshold: 0.25 });
+    seen.observe(rail);
+  } else {
+    setTimeout(startAuto, 1800);
+  }
 });
 
 // Reveal-on-scroll for non-marquee cards (marquee cards animate via the track)

@@ -163,19 +163,15 @@ def hero(cfg):
     for ln in h["title"]:
         cls = "line" + (" line--%s" % ln["style"] if ln.get("style") else "")
         lines.append('      <span class="%s">%s</span>' % (cls, e(ln["text"])))
+    # Classes, not inline styles: an inline font-size cannot be overridden by a
+    # media query, and the subtitle needs to tighten on a phone to stay at two
+    # lines instead of three.
     sub = ""
     if h.get("subtitle"):
-        sub += (
-            '    <p style="font-family:var(--display); font-size:13px; letter-spacing:.16em; '
-            "text-transform:uppercase; color:var(--yellow); margin:0 0 %s;\">%s</p>\n"
-            % ("10px" if h.get("presented_by") else "26px", e(h["subtitle"]))
-        )
+        cls = "hero__sub" + ("" if h.get("presented_by") else " hero__sub--last")
+        sub += '    <p class="%s">%s</p>\n' % (cls, e(h["subtitle"]))
     if h.get("presented_by"):
-        sub += (
-            '    <p style="font-family:var(--display); font-size:11px; letter-spacing:.22em; '
-            "text-transform:uppercase; color:rgba(255,255,255,.75); margin:0 0 26px;\">%s</p>\n"
-            % e(h["presented_by"])
-        )
+        sub += '    <p class="hero__by">%s</p>\n' % e(h["presented_by"])
     second = ""
     if h.get("secondary_cta"):
         second = '\n      <a class="btn btn--ghost btn--lg" href="%s">%s</a>' % (

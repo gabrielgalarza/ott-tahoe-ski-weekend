@@ -43,7 +43,10 @@
 }
 
 #ott-tahoe img{ display: block; max-width: 100%; }
-#ott-tahoe a{ color: inherit; }
+/* font-family too: scoping does not beat the host theme on a property we
+   never declare, and Webflow's `a` rule put the contact lines in
+   Playfair Display on the live page. */
+#ott-tahoe a{ color: inherit; font-family: inherit; }
 #ott-tahoe button{ font: inherit; }
 
 /* ============ LAYOUT HELPERS ============ */
@@ -207,6 +210,30 @@
   margin: 0 auto;
   padding: 120px 24px 80px;
 }
+#ott-tahoe .b-hero__sub{
+  font-family: var(--display);
+  font-size: 13px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin: 0 0 10px;
+}
+#ott-tahoe .b-hero__sub--last{ margin-bottom: 26px; }
+#ott-tahoe .b-hero__by{
+  font-family: var(--display);
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.75);
+  margin: 0 0 26px;
+}
+@media (max-width: 720px){
+  #ott-tahoe .b-hero__content{ padding-top: 56px; }
+  /* The hero bottom-aligns its content, so the gap under the countdown bar is
+     unused hero height, not padding: trimming min-height is what closes it. */
+  #ott-tahoe .b-hero{ min-height: 74vh; }
+  /* Tighter tracking keeps the subtitle on two lines at 375px. */
+  #ott-tahoe .b-hero__sub{ font-size: 12px; letter-spacing: .08em; }}
 #ott-tahoe .b-hero__eyebrow{
   display: inline-flex;
   align-items: center;
