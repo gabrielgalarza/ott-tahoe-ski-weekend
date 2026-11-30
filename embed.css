@@ -1402,6 +1402,18 @@
   height: 104px;
 }
 #ott-tahoe .b-marquee__item .b-presenting__logo img{ max-width: 150px; max-height: 68px; width: auto; }
+#ott-tahoe .b-partner-row{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 26px;
+}
+#ott-tahoe .b-partner-row .b-marquee__item{ flex: 0 0 auto; }
+@media (max-width: 560px){
+  #ott-tahoe .b-partner-row{ gap: 10px; }
+  #ott-tahoe .b-partner-row .b-marquee__item .b-presenting__logo{ width: 150px; height: 84px; }}
 #ott-tahoe .b-partners__vendor{
   margin: 30px 0 0;
   font-size: 15px;

@@ -483,6 +483,11 @@ def venue(cfg):
 """ % (e(s["kicker"]), e(s["headline"]), e(s.get("lede", "")), directions, note)
 
 
+# Fewer marks than this and a scrolling marquee shows its own duplicate,
+# so they are laid out in a static row instead.
+MARQUEE_MIN_ITEMS = 6
+
+
 def partners(cfg):
     s = cfg.get("partners")
     if not s:
@@ -505,18 +510,29 @@ def partners(cfg):
     if s.get("vendor_line") and s.get("vendor_email"):
         vendor = ("""    <p class="partners__vendor">%s <a href="mailto:%s">%s</a></p>\n"""
                   % (e(s["vendor_line"]), e(s["vendor_email"]), e(s["vendor_email"])))
+    # A marquee loops by rendering the list twice and sliding half its width.
+    # That only reads as a loop while one copy fills the screen: with three
+    # partners the whole doubled track was narrower than the container, so both
+    # copies sat in view at once and the Skam logo appeared twice side by side.
+    # Below that threshold, show the marks once in a centred row instead.
+    if len(items) < MARQUEE_MIN_ITEMS:
+        marks = """    <div class="partner-row">
+%s    </div>
+""" % "\n".join(items)
+    else:
+        marks = """    <div class="marquee" aria-label="Partners">
+      <div class="marquee__track">
+%s%s      </div>
+    </div>
+""" % ("\n".join(items), "\n".join(items))
+
     return "\n" + section_open("partners", s, "band band--cream", "PARTNERS") + """  <div class="container text-center">
     <span class="kicker">%s</span>
     <h2 class="h2">%s</h2>
 
-    <div class="marquee" aria-label="Partners">
-      <div class="marquee__track">
-%s%s      </div>
-    </div>
-%s  </div>
+%s%s  </div>
 </section>
-""" % (e(s["kicker"]), e(s["headline"]),
-       "\n".join(items), "\n".join(items), vendor)
+""" % (e(s["kicker"]), e(s["headline"]), marks, vendor)
 
 
 def gallery(cfg):

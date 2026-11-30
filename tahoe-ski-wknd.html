@@ -1452,6 +1452,19 @@ section[hidden] { display: none; }
   height: 104px;
 }
 .marquee__item .presenting__logo img { max-width: 150px; max-height: 68px; width: auto; }
+.partner-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 26px;
+}
+.partner-row .marquee__item { flex: 0 0 auto; }
+@media (max-width: 560px) {
+  .partner-row { gap: 10px; }
+  .partner-row .marquee__item .presenting__logo { width: 150px; height: 84px; }
+}
 .partners__vendor {
   margin: 30px 0 0;
   font-size: 15px;
@@ -2203,8 +2216,7 @@ src="https://www.facebook.com/tr?id=1495548463835448&ev=PageView&noscript=1"
     <span class="kicker">Partners</span>
     <h2 class="h2">Powered by Red Bull and Laelia Tequila.</h2>
 
-    <div class="marquee" aria-label="Partners">
-      <div class="marquee__track">
+    <div class="partner-row">
         <div class="marquee__item">
           <div class="presenting__logo">
             <span class="partner-pair__wordmark">RED BULL</span>
@@ -2222,24 +2234,6 @@ src="https://www.facebook.com/tr?id=1495548463835448&ev=PageView&noscript=1"
             <img src="logos/skam-artist.png" alt="S.K.A.M. Artist" />
           </div>
         </div>
-        <div class="marquee__item">
-          <div class="presenting__logo">
-            <span class="partner-pair__wordmark">RED BULL</span>
-          </div>
-        </div>
-
-        <div class="marquee__item">
-          <div class="presenting__logo">
-            <span class="partner-pair__wordmark">LAELIA<br />TEQUILA</span>
-          </div>
-        </div>
-
-        <div class="marquee__item">
-          <div class="presenting__logo">
-            <img src="logos/skam-artist.png" alt="S.K.A.M. Artist" />
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>

@@ -1433,6 +1433,19 @@ section[hidden] { display: none; }
   height: 104px;
 }
 .marquee__item .presenting__logo img { max-width: 150px; max-height: 68px; width: auto; }
+.partner-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 26px;
+}
+.partner-row .marquee__item { flex: 0 0 auto; }
+@media (max-width: 560px) {
+  .partner-row { gap: 10px; }
+  .partner-row .marquee__item .presenting__logo { width: 150px; height: 84px; }
+}
 .partners__vendor {
   margin: 30px 0 0;
   font-size: 15px;
